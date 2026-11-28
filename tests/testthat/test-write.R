@@ -1,0 +1,67 @@
+zs <- file.path("extdata", "blobs_v3.zarr")
+zs <- system.file(zs, package="spatialdataR")
+
+# copy store to temporary location
+td <- withr::local_tempdir()
+expect_true(file.copy(zs, td, recursive=TRUE))
+zs_new <- file.path(td, basename(zs))
+sd <- readSpatialData(zs_new)
+
+# update table
+t0 <- table(sd, 1)
+t0[["Sample"]] <- "Sample"
+t0[["index"]] <- seq_len(ncol(t0))
+assay(t0) <- as.matrix(assay(t0)) * 2
+assay(t0, "new") <- as.matrix(assay(t0)) * 3
+a0 <- sapply(assayNames(t0), \(a) as.matrix(assay(t0, a)), simplify=FALSE)
+table(sd,1) <- t0
+
+# write table back to disk
+expect_s4_class(writeTable(sd, i=1), "SpatialData")
+
+test_that("writeTable round-trips a table element", {
+    
+    # re-read & compare in R
+    sd <- readSpatialData(zs_new)
+    t1 <- table(sd, 1)
+    expect_equal(colData(t1), colData(t0))
+    expect_equal(dimnames(t1), dimnames(t0))
+    expect_setequal(assayNames(t1), assayNames(t0))
+    a1 <- sapply(assayNames(t0), \(a) as.matrix(assay(t1, a)), simplify=FALSE)
+    expect_equal(a1, a0)
+})
+
+testthat::skip_if_not_installed("basilisk")
+testthat::skip_if_not_installed("reticulate")
+testthat::skip_if_not_installed("withr")
+
+# setup Basilisk Environment for scverse/spatialdata
+setupBasiliskEnv <- function(){
+    basilisk::BasiliskEnvironment(
+        pkgname="spatialdataR", 
+        envname="sd_env",
+        packages=c("python==3.13.0"),
+        pip=c("zarr==3.4.2", 
+              "spatialdata==0.9.0", 
+              "setuptools==75.8.0")
+    )   
+}
+
+test_that("spatialdata (Python) can read the updated table", {
+    sd_env <- setupBasiliskEnv()
+    proc <- basilisk::basiliskStart(sd_env, shared=FALSE, fork=FALSE)
+    withr::defer(basilisk::basiliskStop(proc))
+    
+    # runs in a separate R process, so only return plain R objects
+    res <- basilisk::basiliskRun(proc, function(path) {
+        sd <- reticulate::import("spatialdata")
+        bi <- reticulate::import_builtins()
+        ad <- sd$read_zarr(path)$tables[["table"]]
+        list(
+            obs=ad$obs,  # pandas DataFrame, converted to a data.frame
+            layers=bi$list(ad$layers$keys()))
+    }, path=zs_new)
+    
+    expect_contains(colnames(res$obs), c("Sample", "index"))
+    expect_contains(res$layers, "new")
+})
