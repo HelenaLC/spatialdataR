@@ -42,6 +42,7 @@ setupBasiliskEnv <- function(){
         envname="sd_env",
         packages=c("python==3.13.0"),
         pip=c("zarr==3.4.2", 
+              "anndata==0.12.19",
               "spatialdata==0.9.0", 
               "setuptools==75.8.0")
     )   
@@ -58,12 +59,12 @@ test_that("spatialdata (Python) can read the updated table", {
         bi <- reticulate::import_builtins()
         ad <- sd$read_zarr(path)$tables[["table"]]
         list(
-            obs=ad$obs
-            # obs=ad$obs, 
-            # layers=bi$list(ad$layers$keys())
-        )
+            obs=ad$obs_keys(),
+            layers=bi$list(ad$layers$keys()),
+            index=as.vector(ad$obs_vector("index")))
     }, path=zs_new)
     
-    expect_contains(colnames(res$obs), c("Sample", "index"))
-    # expect_contains(res$layers, "new")
+    expect_contains(res$obs, c("Sample", "index"))
+    expect_contains(res$layers, "new")
+    expect_equal(res$index, seq_len(ncol(t0)))
 })
