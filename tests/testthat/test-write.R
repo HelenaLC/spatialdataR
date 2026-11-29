@@ -59,12 +59,12 @@ test_that("spatialdata (Python) can read the updated table", {
         bi <- reticulate::import_builtins()
         ad <- sd$read_zarr(path)$tables[["table"]]
         list(
-            obs=ad$obs_keys())
+            obs=ad$obs_keys(),
         #     layers=bi$list(ad$layers$keys()),
-        #     index=as.vector(ad$obs_vector("index")))
+            index=as.vector(ad$obs_vector("index")))
     }, path=zs_new)
     
     expect_contains(res$obs, c("Sample", "index"))
     # expect_contains(res$layers, "new")
-    # expect_equal(res$index, seq_len(ncol(t0)))
+    expect_equal(res$index, seq_len(ncol(t0)))
 })
