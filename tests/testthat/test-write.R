@@ -1,6 +1,11 @@
 zs <- file.path("extdata", "blobs_v3.zarr")
 zs <- system.file(zs, package="spatialdataR")
 
+test_that("Only existing table elements are rewritten", {
+    sd <- readSpatialData(zs)
+    expect_error(writeTable(sd, i = "table2"))
+})
+
 # copy store to temporary location
 td <- withr::local_tempdir()
 expect_true(file.copy(zs, td, recursive=TRUE))

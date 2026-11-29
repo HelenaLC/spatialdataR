@@ -41,11 +41,10 @@ NULL
 #' @importFrom SummarizedExperiment assay assay<- assayNames colData colData<-
 #' @importFrom SingleCellExperiment int_colData int_metadata
 writeTable <- function(x, i = NULL) {
-    # check version
     sce <- table(x, i)
+    # check version
     if(version(sce) !="0.2") 
         stop("Updates can only be performed tables with version 0.2!")
-    
     # move 'int_colData' columns back to 'colData' (reverse of 'readTable')
     nm <- "spatialdata_attrs"
     md <- int_metadata(sce)[[nm]]
@@ -53,11 +52,9 @@ writeTable <- function(x, i = NULL) {
     cd <- cbind(icd[names(icd) %in% unlist(md)], colData(sce))
     rownames(cd) <- colnames(sce)
     colData(sce) <- cd
-    
     # TODO: 'anndataR' can't write 'DelayedArray's, so realize (backed) assays
     # until https://github.com/scverse/anndataR/pull/601 is merged.
     sce <- .realize_assays(sce)
-    
     # write to a temporary directory first, so that
     # the source is left untouched if writing fails
     pa <- path(sce)
@@ -67,7 +64,6 @@ writeTable <- function(x, i = NULL) {
                          x_mapping=xm, zarr_format=3)
     if (length(md)) 
         Rarr::write_zarr_attributes(tmp, md, overwrite=FALSE)
-    
     # write to table location
     unlink(pa, recursive=TRUE)
     if (!file.rename(tmp, pa))
