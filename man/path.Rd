@@ -14,14 +14,12 @@
 
 \S4method{path}{SingleCellExperiment}(object, ...)
 
-\S4method{path}{SpatialData}(object, simplify = TRUE, ...)
+\S4method{path}{SpatialData}(object, ...)
 }
 \arguments{
 \item{object}{\code{\link{SpatialData}} object or one of its elements.}
 
 \item{...}{ignored.}
-
-\item{simplify}{logical scalar; whether to flatten paths into a tibble.}
 }
 \value{
 for single elements, a character string; 
@@ -30,18 +28,20 @@ a \code{tibble} where rows=elements and columns=layers/elements/paths.
 if \code{simplify=FALSE}, a depth-3 list where levels=layers/elements/paths.
 }
 \description{
-Retrieve \code{SpatialData} on-disk paths
+Retrieve the on-disk paths of a \code{SpatialData} store or
+ its elements
 }
 \examples{
 zs <- file.path("extdata", "blobs.zarr")
 zs <- system.file(zs, package="spatialdataR")
 sd <- readSpatialData(zs)
 
-# element-wise
-path(shape(sd))
-
 # object-wide
 path(sd)
-path(sd, FALSE)$labels
+
+# element-wise
+path(shape(sd))
+path(image(sd))
+path(table(sd))
 
 }
