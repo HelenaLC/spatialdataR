@@ -138,7 +138,7 @@ readSpatialData <- function(x,
     args <- as.list(environment())[.LAYERS]
     skip <- vapply(args, isFALSE, logical(1))
 
-    x <- Rarr:::.normalize_array_path(x)
+    x <- Rarr:::.normalize_array_path(source_path <- x)
     store_meta <- read_zarr_consolidated_metadata(x, consolidate = "missing")
     
     # helper for layer reading
@@ -161,5 +161,7 @@ readSpatialData <- function(x,
     
     names(ls) <- ls <- .LAYERS[!skip]
     sd <- lapply(ls, .readLayer)
-    do.call(SpatialData, sd)
+    sd <- do.call(SpatialData, sd)
+    metadata(sd)$source_path <- source_path
+    sd
 }
