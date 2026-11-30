@@ -20,13 +20,13 @@
 #' zs <- system.file(zs, package="spatialdataR")
 #' sd <- readSpatialData(zs)
 #' 
+#' # object-wide
+#' path(sd)
+#' 
 #' # element-wise
 #' path(shape(sd))
 #' path(image(sd))
 #' path(table(sd))
-#' 
-#' # object-wide
-#' path(sd)
 #' 
 #' @importFrom BiocGenerics path
 NULL
