@@ -20,8 +20,6 @@
 \item{object}{\code{\link{SpatialData}} object or one of its elements.}
 
 \item{...}{ignored.}
-
-\item{simplify}{logical scalar; whether to flatten paths into a tibble.}
 }
 \value{
 for single elements, a character string; 

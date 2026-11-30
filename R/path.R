@@ -6,7 +6,6 @@
 #'  its elements
 #' 
 #' @param object \code{\link{SpatialData}} object or one of its elements.
-#' @param simplify logical scalar; whether to flatten paths into a tibble.
 #' @param ... ignored.
 #' 
 #' @returns
