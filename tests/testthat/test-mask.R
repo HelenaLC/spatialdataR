@@ -26,7 +26,7 @@ test_that("mask,unaligned", {
     # not shared
     za <- meta(image(x, i))
     ct <- "coordinateTransformations"
-    za$multiscales[[1]][[ct]][[1]]$output$name <- "x"
+    za[[1]]$multiscales[[1]][[ct]][[1]]$output$name <- "x"
     y <- x; meta(image(y, i)) <- za
     expect_error(
         mask(y, i, j, "x"), 

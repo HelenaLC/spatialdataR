@@ -1,5 +1,5 @@
 # testing for both SpatialData container versions 0.1 and 0.2
-z <- list(v01="blobs.zarr", v02="blobs_v3.zarr")
+z <- list(v01="blobs_v2.zarr", v02="blobs.zarr")
 zv <- list(
     v01 = list(
         image="0.1", label="0.1", point="0.1", shape="0.2", table="0.1"
