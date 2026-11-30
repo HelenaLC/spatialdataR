@@ -211,8 +211,8 @@ test_that(".box2rev works with real image and injected scale", {
     # Inject a scale transformation into global space
     # Axes are c, y, x. Scale by 1, 2, 3.
     m <- meta(img)
-    m$multiscales[[1]]$coordinateTransformations[[1]]$type <- "scale"
-    m$multiscales[[1]]$coordinateTransformations[[1]]$scale <- c(1, 2, 3)
+    m[[1]]$multiscales[[1]]$coordinateTransformations[[1]]$type <- "scale"
+    m[[1]]$multiscales[[1]]$coordinateTransformations[[1]]$scale <- c(1, 2, 3)
     meta(img) <- m
     
     y <- list(xmin=30, xmax=60, ymin=20, ymax=40)
@@ -232,8 +232,8 @@ test_that(".box2rev handles j as character", {
     
     # Inject a scale transformation into global space
     m <- meta(img)
-    m$multiscales[[1]]$coordinateTransformations[[1]]$type <- "scale"
-    m$multiscales[[1]]$coordinateTransformations[[1]]$scale <- c(1, 2, 3)
+    m[[1]]$multiscales[[1]]$coordinateTransformations[[1]]$type <- "scale"
+    m[[1]]$multiscales[[1]]$coordinateTransformations[[1]]$scale <- c(1, 2, 3)
     meta(img) <- m
     
     y <- list(xmin=30, xmax=60, ymin=20, ymax=40)
@@ -265,8 +265,8 @@ test_that(".box2rev handles sequence transformation", {
     # Scale: c=1, y=2, x=3
     # Translation: c=0, y=10, x=5
     m <- meta(img)
-    m$multiscales[[1]]$coordinateTransformations[[1]]$type <- "sequence"
-    m$multiscales[[1]]$coordinateTransformations[[1]]$transformations <- list(
+    m[[1]]$multiscales[[1]]$coordinateTransformations[[1]]$type <- "sequence"
+    m[[1]]$multiscales[[1]]$coordinateTransformations[[1]]$transformations <- list(
         list(type="scale", scale=c(1, 2, 3)),
         list(type="translation", translation=c(0, 10, 5))
     )
