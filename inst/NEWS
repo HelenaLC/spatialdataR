@@ -6,6 +6,8 @@ changes in devel
 - `testthat` now uses SpatialData store with Zarr v3, `blobs.zarr`, generated
   by `scverse/spatialdata` v0.9.0. The old store with Zarr v2 is saved
   as `blobs_v2.zarr` (#302)
+- `path()` now returns only the source path of the SpatialData store while 
+  the path of the elements are accessed as before, e.g. path(table(sd)) 
 
 changes in version 0.99.47
 

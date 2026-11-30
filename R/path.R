@@ -1,6 +1,10 @@
 #' @name path
 #' @title Retrieve \code{SpatialData} on-disk paths
 #' 
+#' @description
+#'  Retrieve the on-disk paths of a \code{SpatialData} store or
+#'  its elements
+#' 
 #' @param object \code{\link{SpatialData}} object or one of its elements.
 #' @param simplify logical scalar; whether to flatten paths into a tibble.
 #' @param ... ignored.
@@ -18,10 +22,11 @@
 #' 
 #' # element-wise
 #' path(shape(sd))
+#' path(image(sd))
+#' path(table(sd))
 #' 
 #' # object-wide
 #' path(sd)
-#' path(sd, FALSE)$labels
 #' 
 #' @importFrom BiocGenerics path
 NULL
@@ -54,5 +59,4 @@ setMethod("path", "SingleCellExperiment", \(object, ...) {
 
 #' @export
 #' @rdname path
-setMethod("path", "SpatialData", \(object, simplify=TRUE, ...)
-          .element_apply(object, path, "path", simplify))
+setMethod("path", "SpatialData", \(object, ...) metadata(object)$source_path)
