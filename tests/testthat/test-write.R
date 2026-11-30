@@ -1,4 +1,4 @@
-zs <- file.path("extdata", "blobs_v3.zarr")
+zs <- file.path("extdata", "blobs.zarr")
 zs <- system.file(zs, package="spatialdataR")
 
 test_that("Only existing table elements are rewritten", {
@@ -30,6 +30,12 @@ test_that("writeTable round-trips a table element", {
     expect_identical(
         Rarr::read_zarr_attributes(file.path(zs, "tables/table")),
         Rarr::read_zarr_attributes(file.path(zs_new, "tables/table"))
+    )
+    
+    # compare consolidated metadata
+    expect_identical(
+        Rarr::read_zarr_attributes(zs),
+        Rarr::read_zarr_attributes(zs_new)
     )
     
     # re-read & compare in R
