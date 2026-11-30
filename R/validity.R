@@ -140,7 +140,7 @@ setValidity2("SpatialData", \(object) .validateSpatialData(object))
 # https://ngff.openmicroscopy.org/0.5/#axes-md
 .validateAttrs_axes <- \(x, msg) {
     msg <- c()
-    if (!is.list(ax <- x$axes))
+    if (!is.list(ax <- x[[1]]$axes))
         msg <- c(msg, "missing or invalid 'multiscales$axes'; should be a list")
     nm <- lapply(ax, names)
     ns <- lengths(nm)
@@ -179,7 +179,7 @@ setValidity2("SpatialData", \(object) .validateSpatialData(object))
     return(msg)
 }
 .validateAttrs_coordTrans <- \(x, msg) {
-    if (!is.list(ct <- x$coordinateTransformations))
+    if (!is.list(ct <- x[[1]]$coordinateTransformations))
         msg <- c(msg, "missing or non-list 'coordTrans'")
     for (i in seq_along(ct))
         for (j in c("input", "output", "type"))

@@ -18,7 +18,7 @@ touchstone::benchmark_run(
         library(spatialdataR)
     },
     read_full=readSpatialData(
-        system.file("extdata", "blobs_v3.zarr", package="spatialdataR")
+        system.file("extdata", "blobs.zarr", package="spatialdataR")
     ),
     n=20
 )
@@ -27,7 +27,7 @@ touchstone::benchmark_run(
     {
         library(spatialdataR)
         x <- readSpatialData(
-            system.file("extdata", "blobs_v3.zarr", package="spatialdataR")
+            system.file("extdata", "blobs.zarr", package="spatialdataR")
         )
     },
     crop=crop(x, list(xmin=20, xmax=30, ymin=20, ymax=30)),
@@ -38,7 +38,7 @@ touchstone::benchmark_run(
     {
         library(spatialdataR)
         x <- readSpatialData(
-            system.file("extdata", "blobs_v3.zarr", package="spatialdataR")
+            system.file("extdata", "blobs.zarr", package="spatialdataR")
         )
     },
     show=show(x),
