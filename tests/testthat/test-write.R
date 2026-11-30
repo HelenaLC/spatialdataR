@@ -26,6 +26,12 @@ expect_s4_class(writeTable(sd, i=1), "SpatialData")
 
 test_that("writeTable round-trips a table element", {
     
+    # compare table metadata
+    expect_identical(
+        Rarr::read_zarr_attributes(file.path(zs, "tables/table")),
+        Rarr::read_zarr_attributes(file.path(zs_new, "tables/table"))
+    )
+    
     # re-read & compare in R
     sd <- readSpatialData(zs_new)
     t1 <- table(sd, 1)
@@ -44,7 +50,7 @@ test_that("spatialdata (Python) can read the updated table", {
     sd_env <- setupBasiliskEnv()
     proc <- basilisk::basiliskStart(sd_env, shared=FALSE, fork=FALSE)
     withr::defer(basilisk::basiliskStop(proc))
-    
+
     # runs in a separate R process, so only return plain R objects
     res <- basilisk::basiliskRun(proc, function(path) {
         sd <- reticulate::import("spatialdata")
