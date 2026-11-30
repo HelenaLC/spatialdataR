@@ -161,5 +161,7 @@ readSpatialData <- function(x,
     
     names(ls) <- ls <- .LAYERS[!skip]
     sd <- lapply(ls, .readLayer)
-    do.call(SpatialData, sd)
+    sd <- do.call(SpatialData, sd)
+    metadata(sd)$source_path <- x
+    sd
 }
