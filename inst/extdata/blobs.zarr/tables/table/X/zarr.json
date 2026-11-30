@@ -1,12 +1,52 @@
 {
-  "attributes": {
-    "shape": [
-      10,
-      3
-    ],
-    "encoding-type": "csr_matrix",
-    "encoding-version": "0.1.0"
-  },
+  "node_type": "array",
   "zarr_format": 3,
-  "node_type": "group"
+  "data_type": "float64",
+  "shape": [
+    10,
+    3
+  ],
+  "chunk_grid": {
+    "name": "regular",
+    "configuration": {
+      "chunk_shape": [
+        10,
+        3
+      ]
+    }
+  },
+  "chunk_key_encoding": {
+    "name": "default",
+    "configuration": {
+      "separator": "/"
+    }
+  },
+  "fill_value": 0,
+  "codecs": [
+    {
+      "name": "transpose",
+      "configuration": {
+        "order": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bytes",
+      "configuration": {
+        "endian": "little"
+      }
+    },
+    {
+      "name": "zstd",
+      "configuration": {
+        "level": 0
+      }
+    }
+  ],
+  "attributes": {
+    "encoding-type": "array",
+    "encoding-version": "0.2.0"
+  }
 }

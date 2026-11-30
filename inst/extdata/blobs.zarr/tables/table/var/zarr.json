@@ -1,10 +1,10 @@
 {
-  "attributes": {
-    "column-order": [],
-    "_index": "_index",
-    "encoding-type": "dataframe",
-    "encoding-version": "0.2.0"
-  },
   "zarr_format": 3,
-  "node_type": "group"
+  "node_type": "group",
+  "attributes": {
+    "encoding-type": "dataframe",
+    "encoding-version": "0.2.0",
+    "_index": "_index",
+    "column-order": []
+  }
 }

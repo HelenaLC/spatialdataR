@@ -1,8 +1,10 @@
 {
+  "node_type": "array",
+  "zarr_format": 3,
+  "data_type": "string",
   "shape": [
     3
   ],
-  "data_type": "string",
   "chunk_grid": {
     "name": "regular",
     "configuration": {
@@ -20,22 +22,17 @@
   "fill_value": "",
   "codecs": [
     {
-      "name": "vlen-utf8",
-      "configuration": {}
+      "name": "vlen-utf8"
     },
     {
       "name": "zstd",
       "configuration": {
-        "level": 0,
-        "checksum": false
+        "level": 0
       }
     }
   ],
   "attributes": {
     "encoding-type": "string-array",
     "encoding-version": "0.2.0"
-  },
-  "zarr_format": 3,
-  "node_type": "array",
-  "storage_transformers": []
+  }
 }

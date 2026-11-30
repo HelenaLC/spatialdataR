@@ -69,7 +69,7 @@ writeTable <- function(x, i = NULL) {
     if (!file.rename(tmp, pa))
         stop("couldn't move written table from ", tmp, " to ", pa)
     # consolidate metadata
-    Rarr::zarr_consolidate_metadata(x, action = "write")
+    Rarr::zarr_consolidate_metadata(path(x), action = "write")
     invisible(x)
 }
 

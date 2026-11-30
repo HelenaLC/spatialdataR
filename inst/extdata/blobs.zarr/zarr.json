@@ -1,71 +1,64 @@
 {
+  "zarr_format": 3,
+  "node_type": "group",
   "attributes": {
     "spatialdata_attrs": {
       "version": "0.2",
       "spatialdata_software_version": "0.9.0"
     }
   },
-  "zarr_format": 3,
   "consolidated_metadata": {
     "kind": "inline",
     "must_understand": false,
     "metadata": {
-      "images": {
-        "attributes": {},
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "labels": {
-        "attributes": {
-          "ome": {
-            "labels": [
-              "blobs_labels",
-              "blobs_multiscale_labels"
+      "images/blobs_image/s0": {
+        "shape": [
+          3,
+          64,
+          64
+        ],
+        "data_type": "float64",
+        "chunk_grid": {
+          "name": "regular",
+          "configuration": {
+            "chunk_shape": [
+              3,
+              64,
+              64
             ]
           }
         },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
+        "chunk_key_encoding": {
+          "name": "default",
+          "configuration": {
+            "separator": "/"
+          }
         },
-        "node_type": "group"
-      },
-      "points": {
+        "fill_value": 0,
+        "codecs": [
+          {
+            "name": "bytes",
+            "configuration": {
+              "endian": "little"
+            }
+          },
+          {
+            "name": "zstd",
+            "configuration": {
+              "level": 0,
+              "checksum": false
+            }
+          }
+        ],
         "attributes": {},
+        "dimension_names": [
+          "c",
+          "y",
+          "x"
+        ],
         "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "shapes": {
-        "attributes": {},
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables": {
-        "attributes": {},
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
+        "node_type": "array",
+        "storage_transformers": []
       },
       "images/blobs_image": {
         "attributes": {
@@ -94,17 +87,17 @@
                       {
                         "type": "scale",
                         "scale": [
-                          1.0,
-                          1.0,
-                          1.0
+                          1,
+                          1,
+                          1
                         ]
                       },
                       {
                         "type": "translation",
                         "translation": [
-                          0.0,
-                          0.0,
-                          0.0
+                          0,
+                          0,
+                          0
                         ]
                       }
                     ]
@@ -175,12 +168,154 @@
           }
         },
         "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
         "node_type": "group"
+      },
+      "images/blobs_multiscale_image/s0": {
+        "shape": [
+          3,
+          64,
+          64
+        ],
+        "data_type": "float64",
+        "chunk_grid": {
+          "name": "regular",
+          "configuration": {
+            "chunk_shape": [
+              3,
+              64,
+              64
+            ]
+          }
+        },
+        "chunk_key_encoding": {
+          "name": "default",
+          "configuration": {
+            "separator": "/"
+          }
+        },
+        "fill_value": 0,
+        "codecs": [
+          {
+            "name": "bytes",
+            "configuration": {
+              "endian": "little"
+            }
+          },
+          {
+            "name": "zstd",
+            "configuration": {
+              "level": 0,
+              "checksum": false
+            }
+          }
+        ],
+        "attributes": {},
+        "dimension_names": [
+          "c",
+          "y",
+          "x"
+        ],
+        "zarr_format": 3,
+        "node_type": "array",
+        "storage_transformers": []
+      },
+      "images/blobs_multiscale_image/s1": {
+        "shape": [
+          3,
+          32,
+          32
+        ],
+        "data_type": "float64",
+        "chunk_grid": {
+          "name": "regular",
+          "configuration": {
+            "chunk_shape": [
+              3,
+              32,
+              32
+            ]
+          }
+        },
+        "chunk_key_encoding": {
+          "name": "default",
+          "configuration": {
+            "separator": "/"
+          }
+        },
+        "fill_value": 0,
+        "codecs": [
+          {
+            "name": "bytes",
+            "configuration": {
+              "endian": "little"
+            }
+          },
+          {
+            "name": "zstd",
+            "configuration": {
+              "level": 0,
+              "checksum": false
+            }
+          }
+        ],
+        "attributes": {},
+        "dimension_names": [
+          "c",
+          "y",
+          "x"
+        ],
+        "zarr_format": 3,
+        "node_type": "array",
+        "storage_transformers": []
+      },
+      "images/blobs_multiscale_image/s2": {
+        "shape": [
+          3,
+          16,
+          16
+        ],
+        "data_type": "float64",
+        "chunk_grid": {
+          "name": "regular",
+          "configuration": {
+            "chunk_shape": [
+              3,
+              16,
+              16
+            ]
+          }
+        },
+        "chunk_key_encoding": {
+          "name": "default",
+          "configuration": {
+            "separator": "/"
+          }
+        },
+        "fill_value": 0,
+        "codecs": [
+          {
+            "name": "bytes",
+            "configuration": {
+              "endian": "little"
+            }
+          },
+          {
+            "name": "zstd",
+            "configuration": {
+              "level": 0,
+              "checksum": false
+            }
+          }
+        ],
+        "attributes": {},
+        "dimension_names": [
+          "c",
+          "y",
+          "x"
+        ],
+        "zarr_format": 3,
+        "node_type": "array",
+        "storage_transformers": []
       },
       "images/blobs_multiscale_image": {
         "attributes": {
@@ -195,17 +330,17 @@
                       {
                         "type": "scale",
                         "scale": [
-                          1.0,
-                          1.0,
-                          1.0
+                          1,
+                          1,
+                          1
                         ]
                       },
                       {
                         "type": "translation",
                         "translation": [
-                          0.0,
-                          0.0,
-                          0.0
+                          0,
+                          0,
+                          0
                         ]
                       }
                     ]
@@ -216,15 +351,15 @@
                       {
                         "type": "scale",
                         "scale": [
-                          1.0,
-                          2.0,
-                          2.0
+                          1,
+                          2,
+                          2
                         ]
                       },
                       {
                         "type": "translation",
                         "translation": [
-                          0.0,
+                          0,
                           0.5,
                           0.5
                         ]
@@ -237,15 +372,15 @@
                       {
                         "type": "scale",
                         "scale": [
-                          1.0,
-                          4.0,
-                          4.0
+                          1,
+                          4,
+                          4
                         ]
                       },
                       {
                         "type": "translation",
                         "translation": [
-                          0.0,
+                          0,
                           1.5,
                           1.5
                         ]
@@ -332,12 +467,58 @@
           }
         },
         "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
         "node_type": "group"
+      },
+      "images": {
+        "attributes": {},
+        "zarr_format": 3,
+        "node_type": "group"
+      },
+      "labels/blobs_labels/s0": {
+        "shape": [
+          64,
+          64
+        ],
+        "data_type": "int16",
+        "chunk_grid": {
+          "name": "regular",
+          "configuration": {
+            "chunk_shape": [
+              64,
+              64
+            ]
+          }
+        },
+        "chunk_key_encoding": {
+          "name": "default",
+          "configuration": {
+            "separator": "/"
+          }
+        },
+        "fill_value": 0,
+        "codecs": [
+          {
+            "name": "bytes",
+            "configuration": {
+              "endian": "little"
+            }
+          },
+          {
+            "name": "zstd",
+            "configuration": {
+              "level": 0,
+              "checksum": false
+            }
+          }
+        ],
+        "attributes": {},
+        "dimension_names": [
+          "y",
+          "x"
+        ],
+        "zarr_format": 3,
+        "node_type": "array",
+        "storage_transformers": []
       },
       "labels/blobs_labels": {
         "attributes": {
@@ -362,15 +543,15 @@
                       {
                         "type": "scale",
                         "scale": [
-                          1.0,
-                          1.0
+                          1,
+                          1
                         ]
                       },
                       {
                         "type": "translation",
                         "translation": [
-                          0.0,
-                          0.0
+                          0,
+                          0
                         ]
                       }
                     ]
@@ -414,8 +595,8 @@
                   {
                     "type": "scale",
                     "scale": [
-                      3.0,
-                      2.0
+                      3,
+                      2
                     ],
                     "input": {
                       "name": "yx",
@@ -451,8 +632,8 @@
                   {
                     "type": "translation",
                     "translation": [
-                      -50.0,
-                      10.0
+                      -50,
+                      10
                     ],
                     "input": {
                       "name": "yx",
@@ -489,14 +670,14 @@
                     "type": "affine",
                     "affine": [
                       [
-                        20.0,
-                        10.0,
-                        30.0
+                        20,
+                        10,
+                        30
                       ],
                       [
-                        50.0,
-                        40.0,
-                        60.0
+                        50,
+                        40,
+                        60
                       ]
                     ],
                     "input": {
@@ -536,8 +717,8 @@
                       {
                         "type": "scale",
                         "scale": [
-                          3.0,
-                          2.0
+                          3,
+                          2
                         ],
                         "input": {
                           "name": "yx",
@@ -573,8 +754,8 @@
                       {
                         "type": "translation",
                         "translation": [
-                          -50.0,
-                          10.0
+                          -50,
+                          10
                         ],
                         "input": {
                           "name": "yx",
@@ -651,619 +832,7 @@
           }
         },
         "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
         "node_type": "group"
-      },
-      "labels/blobs_multiscale_labels": {
-        "attributes": {
-          "ome": {
-            "version": "0.5-dev-spatialdata",
-            "multiscales": [
-              {
-                "datasets": [
-                  {
-                    "path": "s0",
-                    "coordinateTransformations": [
-                      {
-                        "type": "scale",
-                        "scale": [
-                          1.0,
-                          1.0
-                        ]
-                      },
-                      {
-                        "type": "translation",
-                        "translation": [
-                          0.0,
-                          0.0
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "path": "s1",
-                    "coordinateTransformations": [
-                      {
-                        "type": "scale",
-                        "scale": [
-                          2.0,
-                          2.0
-                        ]
-                      },
-                      {
-                        "type": "translation",
-                        "translation": [
-                          0.5,
-                          0.5
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "path": "s2",
-                    "coordinateTransformations": [
-                      {
-                        "type": "scale",
-                        "scale": [
-                          4.0,
-                          4.0
-                        ]
-                      },
-                      {
-                        "type": "translation",
-                        "translation": [
-                          1.5,
-                          1.5
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "name": "blobs_multiscale_labels",
-                "axes": [
-                  {
-                    "name": "y",
-                    "type": "space"
-                  },
-                  {
-                    "name": "x",
-                    "type": "space"
-                  }
-                ],
-                "coordinateTransformations": [
-                  {
-                    "type": "identity",
-                    "input": {
-                      "name": "yx",
-                      "axes": [
-                        {
-                          "name": "y",
-                          "type": "space",
-                          "unit": "unit"
-                        },
-                        {
-                          "name": "x",
-                          "type": "space",
-                          "unit": "unit"
-                        }
-                      ]
-                    },
-                    "output": {
-                      "name": "global",
-                      "axes": [
-                        {
-                          "name": "y",
-                          "type": "space",
-                          "unit": "unit"
-                        },
-                        {
-                          "name": "x",
-                          "type": "space",
-                          "unit": "unit"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            ],
-            "image-label": {
-              "version": "0.5"
-            }
-          },
-          "spatialdata_attrs": {
-            "version": "0.3"
-          }
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "points/blobs_points": {
-        "attributes": {
-          "encoding-type": "ngff:points",
-          "axes": [
-            "x",
-            "y"
-          ],
-          "coordinateTransformations": [
-            {
-              "type": "identity",
-              "input": {
-                "name": "xy",
-                "axes": [
-                  {
-                    "name": "x",
-                    "type": "space",
-                    "unit": "unit"
-                  },
-                  {
-                    "name": "y",
-                    "type": "space",
-                    "unit": "unit"
-                  }
-                ]
-              },
-              "output": {
-                "name": "global",
-                "axes": [
-                  {
-                    "name": "x",
-                    "type": "space",
-                    "unit": "unit"
-                  },
-                  {
-                    "name": "y",
-                    "type": "space",
-                    "unit": "unit"
-                  }
-                ]
-              }
-            }
-          ],
-          "spatialdata_attrs": {
-            "instance_key": "instance_id",
-            "feature_key": "genes",
-            "version": "0.2"
-          }
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "shapes/blobs_circles": {
-        "attributes": {
-          "encoding-type": "ngff:shapes",
-          "axes": [
-            "x",
-            "y"
-          ],
-          "coordinateTransformations": [
-            {
-              "type": "identity",
-              "input": {
-                "name": "xy",
-                "axes": [
-                  {
-                    "name": "x",
-                    "type": "space",
-                    "unit": "unit"
-                  },
-                  {
-                    "name": "y",
-                    "type": "space",
-                    "unit": "unit"
-                  }
-                ]
-              },
-              "output": {
-                "name": "global",
-                "axes": [
-                  {
-                    "name": "x",
-                    "type": "space",
-                    "unit": "unit"
-                  },
-                  {
-                    "name": "y",
-                    "type": "space",
-                    "unit": "unit"
-                  }
-                ]
-              }
-            }
-          ],
-          "spatialdata_attrs": {
-            "version": "0.3"
-          }
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "shapes/blobs_multipolygons": {
-        "attributes": {
-          "encoding-type": "ngff:shapes",
-          "axes": [
-            "x",
-            "y"
-          ],
-          "coordinateTransformations": [
-            {
-              "type": "identity",
-              "input": {
-                "name": "xy",
-                "axes": [
-                  {
-                    "name": "x",
-                    "type": "space",
-                    "unit": "unit"
-                  },
-                  {
-                    "name": "y",
-                    "type": "space",
-                    "unit": "unit"
-                  }
-                ]
-              },
-              "output": {
-                "name": "global",
-                "axes": [
-                  {
-                    "name": "x",
-                    "type": "space",
-                    "unit": "unit"
-                  },
-                  {
-                    "name": "y",
-                    "type": "space",
-                    "unit": "unit"
-                  }
-                ]
-              }
-            }
-          ],
-          "spatialdata_attrs": {
-            "version": "0.3"
-          }
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "shapes/blobs_polygons": {
-        "attributes": {
-          "encoding-type": "ngff:shapes",
-          "axes": [
-            "x",
-            "y"
-          ],
-          "coordinateTransformations": [
-            {
-              "type": "identity",
-              "input": {
-                "name": "xy",
-                "axes": [
-                  {
-                    "name": "x",
-                    "type": "space",
-                    "unit": "unit"
-                  },
-                  {
-                    "name": "y",
-                    "type": "space",
-                    "unit": "unit"
-                  }
-                ]
-              },
-              "output": {
-                "name": "global",
-                "axes": [
-                  {
-                    "name": "x",
-                    "type": "space",
-                    "unit": "unit"
-                  },
-                  {
-                    "name": "y",
-                    "type": "space",
-                    "unit": "unit"
-                  }
-                ]
-              }
-            }
-          ],
-          "spatialdata_attrs": {
-            "version": "0.3"
-          }
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables/table": {
-        "attributes": {
-          "encoding-type": "anndata",
-          "encoding-version": "0.1.0",
-          "spatialdata-encoding-type": "ngff:regions_table",
-          "region": "blobs_labels",
-          "region_key": "region",
-          "instance_key": "instance_id",
-          "version": "0.2"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "images/blobs_image/s0": {
-        "shape": [
-          3,
-          64,
-          64
-        ],
-        "data_type": "float64",
-        "chunk_grid": {
-          "name": "regular",
-          "configuration": {
-            "chunk_shape": [
-              3,
-              64,
-              64
-            ]
-          }
-        },
-        "chunk_key_encoding": {
-          "name": "default",
-          "configuration": {
-            "separator": "/"
-          }
-        },
-        "fill_value": 0.0,
-        "codecs": [
-          {
-            "name": "bytes",
-            "configuration": {
-              "endian": "little"
-            }
-          },
-          {
-            "name": "zstd",
-            "configuration": {
-              "level": 0,
-              "checksum": false
-            }
-          }
-        ],
-        "attributes": {},
-        "dimension_names": [
-          "c",
-          "y",
-          "x"
-        ],
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
-      },
-      "images/blobs_multiscale_image/s0": {
-        "shape": [
-          3,
-          64,
-          64
-        ],
-        "data_type": "float64",
-        "chunk_grid": {
-          "name": "regular",
-          "configuration": {
-            "chunk_shape": [
-              3,
-              64,
-              64
-            ]
-          }
-        },
-        "chunk_key_encoding": {
-          "name": "default",
-          "configuration": {
-            "separator": "/"
-          }
-        },
-        "fill_value": 0.0,
-        "codecs": [
-          {
-            "name": "bytes",
-            "configuration": {
-              "endian": "little"
-            }
-          },
-          {
-            "name": "zstd",
-            "configuration": {
-              "level": 0,
-              "checksum": false
-            }
-          }
-        ],
-        "attributes": {},
-        "dimension_names": [
-          "c",
-          "y",
-          "x"
-        ],
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
-      },
-      "images/blobs_multiscale_image/s1": {
-        "shape": [
-          3,
-          32,
-          32
-        ],
-        "data_type": "float64",
-        "chunk_grid": {
-          "name": "regular",
-          "configuration": {
-            "chunk_shape": [
-              3,
-              32,
-              32
-            ]
-          }
-        },
-        "chunk_key_encoding": {
-          "name": "default",
-          "configuration": {
-            "separator": "/"
-          }
-        },
-        "fill_value": 0.0,
-        "codecs": [
-          {
-            "name": "bytes",
-            "configuration": {
-              "endian": "little"
-            }
-          },
-          {
-            "name": "zstd",
-            "configuration": {
-              "level": 0,
-              "checksum": false
-            }
-          }
-        ],
-        "attributes": {},
-        "dimension_names": [
-          "c",
-          "y",
-          "x"
-        ],
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
-      },
-      "images/blobs_multiscale_image/s2": {
-        "shape": [
-          3,
-          16,
-          16
-        ],
-        "data_type": "float64",
-        "chunk_grid": {
-          "name": "regular",
-          "configuration": {
-            "chunk_shape": [
-              3,
-              16,
-              16
-            ]
-          }
-        },
-        "chunk_key_encoding": {
-          "name": "default",
-          "configuration": {
-            "separator": "/"
-          }
-        },
-        "fill_value": 0.0,
-        "codecs": [
-          {
-            "name": "bytes",
-            "configuration": {
-              "endian": "little"
-            }
-          },
-          {
-            "name": "zstd",
-            "configuration": {
-              "level": 0,
-              "checksum": false
-            }
-          }
-        ],
-        "attributes": {},
-        "dimension_names": [
-          "c",
-          "y",
-          "x"
-        ],
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
-      },
-      "labels/blobs_labels/s0": {
-        "shape": [
-          64,
-          64
-        ],
-        "data_type": "int16",
-        "chunk_grid": {
-          "name": "regular",
-          "configuration": {
-            "chunk_shape": [
-              64,
-              64
-            ]
-          }
-        },
-        "chunk_key_encoding": {
-          "name": "default",
-          "configuration": {
-            "separator": "/"
-          }
-        },
-        "fill_value": 0,
-        "codecs": [
-          {
-            "name": "bytes",
-            "configuration": {
-              "endian": "little"
-            }
-          },
-          {
-            "name": "zstd",
-            "configuration": {
-              "level": 0,
-              "checksum": false
-            }
-          }
-        ],
-        "attributes": {},
-        "dimension_names": [
-          "y",
-          "x"
-        ],
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
       },
       "labels/blobs_multiscale_labels/s0": {
         "shape": [
@@ -1403,290 +972,363 @@
         "node_type": "array",
         "storage_transformers": []
       },
-      "tables/table/layers": {
+      "labels/blobs_multiscale_labels": {
         "attributes": {
-          "encoding-type": "dict",
-          "encoding-version": "0.1.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables/table/obs": {
-        "attributes": {
-          "column-order": [
-            "instance_id",
-            "region"
-          ],
-          "_index": "_index",
-          "encoding-type": "dataframe",
-          "encoding-version": "0.2.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables/table/obsm": {
-        "attributes": {
-          "encoding-type": "dict",
-          "encoding-version": "0.1.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables/table/obsp": {
-        "attributes": {
-          "encoding-type": "dict",
-          "encoding-version": "0.1.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables/table/raw": {
-        "shape": [],
-        "data_type": "bool",
-        "chunk_grid": {
-          "name": "regular",
-          "configuration": {
-            "chunk_shape": []
-          }
-        },
-        "chunk_key_encoding": {
-          "name": "default",
-          "configuration": {
-            "separator": "/"
-          }
-        },
-        "fill_value": false,
-        "codecs": [
-          {
-            "name": "bytes"
-          },
-          {
-            "name": "zstd",
-            "configuration": {
-              "level": 0,
-              "checksum": false
+          "ome": {
+            "version": "0.5-dev-spatialdata",
+            "multiscales": [
+              {
+                "datasets": [
+                  {
+                    "path": "s0",
+                    "coordinateTransformations": [
+                      {
+                        "type": "scale",
+                        "scale": [
+                          1,
+                          1
+                        ]
+                      },
+                      {
+                        "type": "translation",
+                        "translation": [
+                          0,
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "path": "s1",
+                    "coordinateTransformations": [
+                      {
+                        "type": "scale",
+                        "scale": [
+                          2,
+                          2
+                        ]
+                      },
+                      {
+                        "type": "translation",
+                        "translation": [
+                          0.5,
+                          0.5
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "path": "s2",
+                    "coordinateTransformations": [
+                      {
+                        "type": "scale",
+                        "scale": [
+                          4,
+                          4
+                        ]
+                      },
+                      {
+                        "type": "translation",
+                        "translation": [
+                          1.5,
+                          1.5
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "name": "blobs_multiscale_labels",
+                "axes": [
+                  {
+                    "name": "y",
+                    "type": "space"
+                  },
+                  {
+                    "name": "x",
+                    "type": "space"
+                  }
+                ],
+                "coordinateTransformations": [
+                  {
+                    "type": "identity",
+                    "input": {
+                      "name": "yx",
+                      "axes": [
+                        {
+                          "name": "y",
+                          "type": "space",
+                          "unit": "unit"
+                        },
+                        {
+                          "name": "x",
+                          "type": "space",
+                          "unit": "unit"
+                        }
+                      ]
+                    },
+                    "output": {
+                      "name": "global",
+                      "axes": [
+                        {
+                          "name": "y",
+                          "type": "space",
+                          "unit": "unit"
+                        },
+                        {
+                          "name": "x",
+                          "type": "space",
+                          "unit": "unit"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "image-label": {
+              "version": "0.5"
             }
+          },
+          "spatialdata_attrs": {
+            "version": "0.3"
           }
-        ],
-        "attributes": {
-          "encoding-type": "null",
-          "encoding-version": "0.1.0"
         },
         "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
-      },
-      "tables/table/uns": {
-        "attributes": {
-          "encoding-type": "dict",
-          "encoding-version": "0.1.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
         "node_type": "group"
       },
-      "tables/table/var": {
+      "labels": {
         "attributes": {
-          "column-order": [],
-          "_index": "_index",
-          "encoding-type": "dataframe",
-          "encoding-version": "0.2.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables/table/varm": {
-        "attributes": {
-          "encoding-type": "dict",
-          "encoding-version": "0.1.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables/table/varp": {
-        "attributes": {
-          "encoding-type": "dict",
-          "encoding-version": "0.1.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables/table/X": {
-        "attributes": {
-          "shape": [
-            10,
-            3
-          ],
-          "encoding-type": "csr_matrix",
-          "encoding-version": "0.1.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
-        "node_type": "group"
-      },
-      "tables/table/obs/_index": {
-        "shape": [
-          10
-        ],
-        "data_type": "string",
-        "chunk_grid": {
-          "name": "regular",
-          "configuration": {
-            "chunk_shape": [
-              10
+          "ome": {
+            "labels": [
+              "blobs_labels",
+              "blobs_multiscale_labels"
             ]
           }
         },
-        "chunk_key_encoding": {
-          "name": "default",
-          "configuration": {
-            "separator": "/"
-          }
-        },
-        "fill_value": "",
-        "codecs": [
-          {
-            "name": "vlen-utf8",
-            "configuration": {}
-          },
-          {
-            "name": "zstd",
-            "configuration": {
-              "level": 0,
-              "checksum": false
-            }
-          }
-        ],
-        "attributes": {
-          "encoding-type": "string-array",
-          "encoding-version": "0.2.0"
-        },
         "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
-      },
-      "tables/table/obs/instance_id": {
-        "shape": [
-          10
-        ],
-        "data_type": "int64",
-        "chunk_grid": {
-          "name": "regular",
-          "configuration": {
-            "chunk_shape": [
-              10
-            ]
-          }
-        },
-        "chunk_key_encoding": {
-          "name": "default",
-          "configuration": {
-            "separator": "/"
-          }
-        },
-        "fill_value": 0,
-        "codecs": [
-          {
-            "name": "bytes",
-            "configuration": {
-              "endian": "little"
-            }
-          },
-          {
-            "name": "zstd",
-            "configuration": {
-              "level": 0,
-              "checksum": false
-            }
-          }
-        ],
-        "attributes": {
-          "encoding-type": "array",
-          "encoding-version": "0.2.0"
-        },
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
-      },
-      "tables/table/obs/region": {
-        "attributes": {
-          "ordered": false,
-          "encoding-type": "categorical",
-          "encoding-version": "0.2.0"
-        },
-        "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
         "node_type": "group"
       },
-      "tables/table/uns/spatialdata_attrs": {
+      "points/blobs_points": {
         "attributes": {
-          "encoding-type": "dict",
-          "encoding-version": "0.1.0"
+          "encoding-type": "ngff:points",
+          "axes": [
+            "x",
+            "y"
+          ],
+          "coordinateTransformations": [
+            {
+              "type": "identity",
+              "input": {
+                "name": "xy",
+                "axes": [
+                  {
+                    "name": "x",
+                    "type": "space",
+                    "unit": "unit"
+                  },
+                  {
+                    "name": "y",
+                    "type": "space",
+                    "unit": "unit"
+                  }
+                ]
+              },
+              "output": {
+                "name": "global",
+                "axes": [
+                  {
+                    "name": "x",
+                    "type": "space",
+                    "unit": "unit"
+                  },
+                  {
+                    "name": "y",
+                    "type": "space",
+                    "unit": "unit"
+                  }
+                ]
+              }
+            }
+          ],
+          "spatialdata_attrs": {
+            "instance_key": "instance_id",
+            "feature_key": "genes",
+            "version": "0.2"
+          }
         },
         "zarr_format": 3,
-        "consolidated_metadata": {
-          "kind": "inline",
-          "must_understand": false,
-          "metadata": {}
-        },
         "node_type": "group"
       },
-      "tables/table/var/_index": {
+      "points": {
+        "attributes": {},
+        "zarr_format": 3,
+        "node_type": "group"
+      },
+      "shapes/blobs_circles": {
+        "attributes": {
+          "encoding-type": "ngff:shapes",
+          "axes": [
+            "x",
+            "y"
+          ],
+          "coordinateTransformations": [
+            {
+              "type": "identity",
+              "input": {
+                "name": "xy",
+                "axes": [
+                  {
+                    "name": "x",
+                    "type": "space",
+                    "unit": "unit"
+                  },
+                  {
+                    "name": "y",
+                    "type": "space",
+                    "unit": "unit"
+                  }
+                ]
+              },
+              "output": {
+                "name": "global",
+                "axes": [
+                  {
+                    "name": "x",
+                    "type": "space",
+                    "unit": "unit"
+                  },
+                  {
+                    "name": "y",
+                    "type": "space",
+                    "unit": "unit"
+                  }
+                ]
+              }
+            }
+          ],
+          "spatialdata_attrs": {
+            "version": "0.3"
+          }
+        },
+        "zarr_format": 3,
+        "node_type": "group"
+      },
+      "shapes/blobs_multipolygons": {
+        "attributes": {
+          "encoding-type": "ngff:shapes",
+          "axes": [
+            "x",
+            "y"
+          ],
+          "coordinateTransformations": [
+            {
+              "type": "identity",
+              "input": {
+                "name": "xy",
+                "axes": [
+                  {
+                    "name": "x",
+                    "type": "space",
+                    "unit": "unit"
+                  },
+                  {
+                    "name": "y",
+                    "type": "space",
+                    "unit": "unit"
+                  }
+                ]
+              },
+              "output": {
+                "name": "global",
+                "axes": [
+                  {
+                    "name": "x",
+                    "type": "space",
+                    "unit": "unit"
+                  },
+                  {
+                    "name": "y",
+                    "type": "space",
+                    "unit": "unit"
+                  }
+                ]
+              }
+            }
+          ],
+          "spatialdata_attrs": {
+            "version": "0.3"
+          }
+        },
+        "zarr_format": 3,
+        "node_type": "group"
+      },
+      "shapes/blobs_polygons": {
+        "attributes": {
+          "encoding-type": "ngff:shapes",
+          "axes": [
+            "x",
+            "y"
+          ],
+          "coordinateTransformations": [
+            {
+              "type": "identity",
+              "input": {
+                "name": "xy",
+                "axes": [
+                  {
+                    "name": "x",
+                    "type": "space",
+                    "unit": "unit"
+                  },
+                  {
+                    "name": "y",
+                    "type": "space",
+                    "unit": "unit"
+                  }
+                ]
+              },
+              "output": {
+                "name": "global",
+                "axes": [
+                  {
+                    "name": "x",
+                    "type": "space",
+                    "unit": "unit"
+                  },
+                  {
+                    "name": "y",
+                    "type": "space",
+                    "unit": "unit"
+                  }
+                ]
+              }
+            }
+          ],
+          "spatialdata_attrs": {
+            "version": "0.3"
+          }
+        },
+        "zarr_format": 3,
+        "node_type": "group"
+      },
+      "shapes": {
+        "attributes": {},
+        "zarr_format": 3,
+        "node_type": "group"
+      },
+      "tables/table/layers/new": {
+        "node_type": "array",
+        "zarr_format": 3,
+        "data_type": "float64",
         "shape": [
+          10,
           3
         ],
-        "data_type": "string",
         "chunk_grid": {
           "name": "regular",
           "configuration": {
             "chunk_shape": [
+              10,
               3
             ]
           }
@@ -1697,78 +1339,93 @@
             "separator": "/"
           }
         },
-        "fill_value": "",
+        "fill_value": 0,
         "codecs": [
           {
-            "name": "vlen-utf8",
-            "configuration": {}
+            "name": "transpose",
+            "configuration": {
+              "order": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "bytes",
+            "configuration": {
+              "endian": "little"
+            }
           },
           {
             "name": "zstd",
             "configuration": {
-              "level": 0,
-              "checksum": false
+              "level": 0
+            }
+          }
+        ],
+        "attributes": {
+          "encoding-type": "array",
+          "encoding-version": "0.2.0"
+        }
+      },
+      "tables/table/layers": {
+        "zarr_format": 3,
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "dict",
+          "encoding-version": "0.1.0"
+        }
+      },
+      "tables/table/obs/_index": {
+        "node_type": "array",
+        "zarr_format": 3,
+        "data_type": "string",
+        "shape": [
+          10
+        ],
+        "chunk_grid": {
+          "name": "regular",
+          "configuration": {
+            "chunk_shape": [
+              10
+            ]
+          }
+        },
+        "chunk_key_encoding": {
+          "name": "default",
+          "configuration": {
+            "separator": "/"
+          }
+        },
+        "fill_value": "",
+        "codecs": [
+          {
+            "name": "vlen-utf8"
+          },
+          {
+            "name": "zstd",
+            "configuration": {
+              "level": 0
             }
           }
         ],
         "attributes": {
           "encoding-type": "string-array",
           "encoding-version": "0.2.0"
-        },
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
+        }
       },
-      "tables/table/X/data": {
+      "tables/table/obs/index": {
+        "node_type": "array",
+        "zarr_format": 3,
+        "data_type": "uint8",
         "shape": [
-          30
+          10
         ],
-        "data_type": "float64",
         "chunk_grid": {
           "name": "regular",
           "configuration": {
             "chunk_shape": [
-              30
-            ]
-          }
-        },
-        "chunk_key_encoding": {
-          "name": "default",
-          "configuration": {
-            "separator": "/"
-          }
-        },
-        "fill_value": 0.0,
-        "codecs": [
-          {
-            "name": "bytes",
-            "configuration": {
-              "endian": "little"
-            }
-          },
-          {
-            "name": "zstd",
-            "configuration": {
-              "level": 0,
-              "checksum": false
-            }
-          }
-        ],
-        "attributes": {},
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
-      },
-      "tables/table/X/indices": {
-        "shape": [
-          30
-        ],
-        "data_type": "int32",
-        "chunk_grid": {
-          "name": "regular",
-          "configuration": {
-            "chunk_shape": [
-              30
+              10
             ]
           }
         },
@@ -1781,34 +1438,32 @@
         "fill_value": 0,
         "codecs": [
           {
-            "name": "bytes",
-            "configuration": {
-              "endian": "little"
-            }
+            "name": "bytes"
           },
           {
             "name": "zstd",
             "configuration": {
-              "level": 0,
-              "checksum": false
+              "level": 0
             }
           }
         ],
-        "attributes": {},
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
+        "attributes": {
+          "encoding-type": "array",
+          "encoding-version": "0.2.0"
+        }
       },
-      "tables/table/X/indptr": {
+      "tables/table/obs/instance_id": {
+        "node_type": "array",
+        "zarr_format": 3,
+        "data_type": "uint8",
         "shape": [
-          11
+          10
         ],
-        "data_type": "int32",
         "chunk_grid": {
           "name": "regular",
           "configuration": {
             "chunk_shape": [
-              11
+              10
             ]
           }
         },
@@ -1821,29 +1476,27 @@
         "fill_value": 0,
         "codecs": [
           {
-            "name": "bytes",
-            "configuration": {
-              "endian": "little"
-            }
+            "name": "bytes"
           },
           {
             "name": "zstd",
             "configuration": {
-              "level": 0,
-              "checksum": false
+              "level": 0
             }
           }
         ],
-        "attributes": {},
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
+        "attributes": {
+          "encoding-type": "array",
+          "encoding-version": "0.2.0"
+        }
       },
       "tables/table/obs/region/categories": {
+        "node_type": "array",
+        "zarr_format": 3,
+        "data_type": "string",
         "shape": [
           1
         ],
-        "data_type": "string",
         "chunk_grid": {
           "name": "regular",
           "configuration": {
@@ -1861,30 +1514,27 @@
         "fill_value": "",
         "codecs": [
           {
-            "name": "vlen-utf8",
-            "configuration": {}
+            "name": "vlen-utf8"
           },
           {
             "name": "zstd",
             "configuration": {
-              "level": 0,
-              "checksum": false
+              "level": 0
             }
           }
         ],
         "attributes": {
           "encoding-type": "string-array",
           "encoding-version": "0.2.0"
-        },
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
+        }
       },
       "tables/table/obs/region/codes": {
+        "node_type": "array",
+        "zarr_format": 3,
+        "data_type": "uint8",
         "shape": [
           10
         ],
-        "data_type": "int8",
         "chunk_grid": {
           "name": "regular",
           "configuration": {
@@ -1907,26 +1557,37 @@
           {
             "name": "zstd",
             "configuration": {
-              "level": 0,
-              "checksum": false
+              "level": 0
             }
           }
         ],
         "attributes": {
           "encoding-type": "array",
           "encoding-version": "0.2.0"
-        },
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
+        }
       },
-      "tables/table/uns/spatialdata_attrs/instance_key": {
-        "shape": [],
+      "tables/table/obs/region": {
+        "zarr_format": 3,
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "categorical",
+          "encoding-version": "0.2.0",
+          "ordered": false
+        }
+      },
+      "tables/table/obs/Sample": {
+        "node_type": "array",
+        "zarr_format": 3,
         "data_type": "string",
+        "shape": [
+          10
+        ],
         "chunk_grid": {
           "name": "regular",
           "configuration": {
-            "chunk_shape": []
+            "chunk_shape": [
+              10
+            ]
           }
         },
         "chunk_key_encoding": {
@@ -1938,32 +1599,72 @@
         "fill_value": "",
         "codecs": [
           {
-            "name": "vlen-utf8",
-            "configuration": {}
+            "name": "vlen-utf8"
           },
           {
             "name": "zstd",
             "configuration": {
-              "level": 0,
-              "checksum": false
+              "level": 0
             }
           }
         ],
         "attributes": {
-          "encoding-type": "string",
+          "encoding-type": "string-array",
           "encoding-version": "0.2.0"
-        },
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
+        }
       },
-      "tables/table/uns/spatialdata_attrs/region": {
-        "shape": [],
+      "tables/table/obs": {
+        "zarr_format": 3,
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "dataframe",
+          "encoding-version": "0.2.0",
+          "_index": "_index",
+          "column-order": [
+            "region",
+            "instance_id",
+            "Sample",
+            "index"
+          ]
+        }
+      },
+      "tables/table/obsm": {
+        "zarr_format": 3,
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "dict",
+          "encoding-version": "0.1.0"
+        }
+      },
+      "tables/table/obsp": {
+        "zarr_format": 3,
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "dict",
+          "encoding-version": "0.1.0"
+        }
+      },
+      "tables/table/uns": {
+        "zarr_format": 3,
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "dict",
+          "encoding-version": "0.1.0"
+        }
+      },
+      "tables/table/var/_index": {
+        "node_type": "array",
+        "zarr_format": 3,
         "data_type": "string",
+        "shape": [
+          3
+        ],
         "chunk_grid": {
           "name": "regular",
           "configuration": {
-            "chunk_shape": []
+            "chunk_shape": [
+              3
+            ]
           }
         },
         "chunk_key_encoding": {
@@ -1975,32 +1676,61 @@
         "fill_value": "",
         "codecs": [
           {
-            "name": "vlen-utf8",
-            "configuration": {}
+            "name": "vlen-utf8"
           },
           {
             "name": "zstd",
             "configuration": {
-              "level": 0,
-              "checksum": false
+              "level": 0
             }
           }
         ],
         "attributes": {
-          "encoding-type": "string",
+          "encoding-type": "string-array",
           "encoding-version": "0.2.0"
-        },
-        "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
+        }
       },
-      "tables/table/uns/spatialdata_attrs/region_key": {
-        "shape": [],
-        "data_type": "string",
+      "tables/table/var": {
+        "zarr_format": 3,
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "dataframe",
+          "encoding-version": "0.2.0",
+          "_index": "_index",
+          "column-order": []
+        }
+      },
+      "tables/table/varm": {
+        "zarr_format": 3,
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "dict",
+          "encoding-version": "0.1.0"
+        }
+      },
+      "tables/table/varp": {
+        "zarr_format": 3,
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "dict",
+          "encoding-version": "0.1.0"
+        }
+      },
+      "tables/table/X": {
+        "node_type": "array",
+        "zarr_format": 3,
+        "data_type": "float64",
+        "shape": [
+          10,
+          3
+        ],
         "chunk_grid": {
           "name": "regular",
           "configuration": {
-            "chunk_shape": []
+            "chunk_shape": [
+              10,
+              3
+            ]
           }
         },
         "chunk_key_encoding": {
@@ -2009,29 +1739,53 @@
             "separator": "/"
           }
         },
-        "fill_value": "",
+        "fill_value": 0,
         "codecs": [
           {
-            "name": "vlen-utf8",
-            "configuration": {}
+            "name": "transpose",
+            "configuration": {
+              "order": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "bytes",
+            "configuration": {
+              "endian": "little"
+            }
           },
           {
             "name": "zstd",
             "configuration": {
-              "level": 0,
-              "checksum": false
+              "level": 0
             }
           }
         ],
         "attributes": {
-          "encoding-type": "string",
+          "encoding-type": "array",
           "encoding-version": "0.2.0"
-        },
+        }
+      },
+      "tables/table": {
         "zarr_format": 3,
-        "node_type": "array",
-        "storage_transformers": []
+        "node_type": "group",
+        "attributes": {
+          "encoding-type": "anndata",
+          "encoding-version": "0.1.0",
+          "spatialdata-encoding-type": "ngff:regions_table",
+          "region": "blobs_labels",
+          "region_key": "region",
+          "instance_key": "instance_id",
+          "version": "0.2"
+        }
+      },
+      "tables": {
+        "attributes": {},
+        "zarr_format": 3,
+        "node_type": "group"
       }
     }
-  },
-  "node_type": "group"
+  }
 }

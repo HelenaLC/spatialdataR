@@ -1,8 +1,10 @@
 {
+  "node_type": "array",
+  "zarr_format": 3,
+  "data_type": "uint8",
   "shape": [
     10
   ],
-  "data_type": "int8",
   "chunk_grid": {
     "name": "regular",
     "configuration": {
@@ -25,16 +27,12 @@
     {
       "name": "zstd",
       "configuration": {
-        "level": 0,
-        "checksum": false
+        "level": 0
       }
     }
   ],
   "attributes": {
     "encoding-type": "array",
     "encoding-version": "0.2.0"
-  },
-  "zarr_format": 3,
-  "node_type": "array",
-  "storage_transformers": []
+  }
 }

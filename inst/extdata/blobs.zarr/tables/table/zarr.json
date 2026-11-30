@@ -1,4 +1,6 @@
 {
+  "zarr_format": 3,
+  "node_type": "group",
   "attributes": {
     "encoding-type": "anndata",
     "encoding-version": "0.1.0",
@@ -7,7 +9,5 @@
     "region_key": "region",
     "instance_key": "instance_id",
     "version": "0.2"
-  },
-  "zarr_format": 3,
-  "node_type": "group"
+  }
 }
