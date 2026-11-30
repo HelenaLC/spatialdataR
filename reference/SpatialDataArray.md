@@ -125,8 +125,8 @@ meta(x)
 #> - translation: (translation:[-50,10])
 #> - affine: (affine:[[20,10,30],[50,40,60]])
 #> - sequence: (scale:[3,2]), (translation:[-50,10])
-#> datasets(1): 0
-#> - 0: (scale:[1,1])
+#> datasets(1): s0
+#> - s0: (scale:[1,1])
 
 # image
 readImage(fn("images"))

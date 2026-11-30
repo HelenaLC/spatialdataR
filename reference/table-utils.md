@@ -106,8 +106,8 @@ meta(sce)
 #> $`encoding-version`
 #> [1] "0.1.0"
 #> 
-#> $instance_key
-#> [1] "instance_id"
+#> $`spatialdata-encoding-type`
+#> [1] "ngff:regions_table"
 #> 
 #> $region
 #> [1] "blobs_labels"
@@ -115,11 +115,11 @@ meta(sce)
 #> $region_key
 #> [1] "region"
 #> 
-#> $`spatialdata-encoding-type`
-#> [1] "ngff:regions_table"
+#> $instance_key
+#> [1] "instance_id"
 #> 
 #> $version
-#> [1] "0.1"
+#> [1] "0.2"
 #> 
 
 # get values from 'table'

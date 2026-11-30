@@ -79,8 +79,8 @@ meta(label(sd))
 #> - translation: (translation:[-50,10])
 #> - affine: (affine:[[20,10,30],[50,40,60]])
 #> - sequence: (scale:[3,2]), (translation:[-50,10])
-#> datasets(1): 0
-#> - 0: (scale:[1,1])
+#> datasets(1): s0
+#> - s0: (scale:[1,1])
 meta(image(sd, 2))
 #> class: SpatialDataAttrs
 #> axes(3):
@@ -88,9 +88,9 @@ meta(image(sd, 2))
 #> - type: channel space space 
 #> coordTrans(1):
 #> - global: (identity)
-#> datasets(3): 0 1 2
-#> - 0: (scale:[1,1,1])
-#> - 1: (scale:[1,2,2])
-#> - 2: (scale:[1,4,4])
+#> datasets(3): s0 s1 s2
+#> - s0: (scale:[1,1,1])
+#> - s1: (scale:[1,2,2])
+#> - s2: (scale:[1,4,4])
 #> channels(3): 0 1 2
 ```

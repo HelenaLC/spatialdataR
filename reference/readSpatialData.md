@@ -77,7 +77,8 @@ zs <- system.file(zs, package="spatialdataR")
 #> - sequence(1): blobs_labels
 
 # helper that gets path to last element in layer 'l'
-fn <- \(.) tail(list.files(file.path(zs, .), full.names=TRUE), 1)
+fn <- \(.) tail(list.dirs(file.path(zs, .), 
+                full.names=TRUE, recursive = FALSE), 1)
 
 # read individual elements
 (i <- readImage(fn("images")))
