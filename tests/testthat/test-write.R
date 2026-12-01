@@ -62,6 +62,7 @@ test_that("spatialdata (Python) can read the updated table", {
         sd <- reticulate::import("spatialdata")
         bi <- reticulate::import_builtins()
         ad <- sd$read_zarr(path)$tables[["table"]]
+        print(ad$layers$keys())
         # TODO: these reticulate calls only fail in GHA
         #       for now, we only check if sd store is opened and 
         #       obs columns are passed
