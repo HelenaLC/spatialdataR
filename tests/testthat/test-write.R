@@ -14,7 +14,7 @@ sd <- readSpatialData(zs_new)
 
 # update table
 t0 <- table(sd, 1)
-t0[["Sample"]] <- "Sample"
+t0[["sample"]] <- "sample"
 t0[["index"]] <- seq_len(ncol(t0))
 assay(t0) <- as.matrix(assay(t0)) * 2
 assay(t0, "new") <- as.matrix(assay(t0))
@@ -48,11 +48,12 @@ test_that("writeTable round-trips a table element", {
     expect_equal(a1, a0)
 })
 
-testthat::skip_if_not_installed("basilisk")
-testthat::skip_if_not_installed("reticulate")
-testthat::skip_if_not_installed("withr")
-
 test_that("spatialdata (Python) can read the updated table", {
+    
+    testthat::skip_if_not_installed("basilisk")
+    testthat::skip_if_not_installed("reticulate")
+    testthat::skip_if_not_installed("withr")
+    
     # runs in a separate R process, so only return plain R objects
     sd_env <- setupBasiliskEnv()
     res <- with_python({
@@ -63,11 +64,13 @@ test_that("spatialdata (Python) can read the updated table", {
         adata <- sd$read_zarr(path)$tables[["table"]]
         list(
             obs    = p2r(adata$obs_keys()),
-            layers = p2r(bi$list(adata$layers$keys())),
-            index  = as.vector(p2r(adata$obs_vector("index"))))
+            sample = as.vector(p2r(adata$obs_vector("sample"))),
+            index  = as.vector(p2r(adata$obs_vector("index"))),
+            layers = p2r(bi$list(adata$layers$keys())))
     }, path = zs_new, env = sd_env)
     
-    expect_contains(res$obs, c("Sample", "index"))
-    expect_contains(res$layers, "new")
+    expect_contains(res$obs, c("sample", "index"))
+    expect_equal(res$sample, rep("sample", ncol(t0)))
     expect_equal(res$index, seq_len(ncol(t0)))
+    expect_contains(res$layers, "new")
 })
