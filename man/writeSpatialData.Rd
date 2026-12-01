@@ -22,7 +22,7 @@ Writing `SpatialData` components
 }
 \examples{
 # Write support is only for SpatialData stores associated with Zarr v3
-zs <- file.path("extdata", "blobs_v3.zarr")
+zs <- file.path("extdata", "blobs.zarr")
 zs <- system.file(zs, package="spatialdataR")
 
 # move store to temporary location
