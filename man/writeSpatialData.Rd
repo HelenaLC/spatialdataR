@@ -13,9 +13,7 @@ path to a \code{SpatialData} element.
 For \code{readSpatialData},
 path to a \code{SpatialData}-.zarr store.}
 
-\item{i}{table elements to write to}
-
-\item{...}{option arguments passed to and from other methods.}
+\item{i}{table element}
 }
 \description{
 Writing `SpatialData` components

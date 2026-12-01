@@ -8,8 +8,7 @@
 #'   path to a \code{SpatialData} element.
 #'   For \code{readSpatialData},
 #'   path to a \code{SpatialData}-.zarr store.
-#' @param i table elements to write to  
-#' @param ... option arguments passed to and from other methods.
+#' @param i table element
 #'
 #' @return NULL
 #'
