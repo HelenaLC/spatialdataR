@@ -86,8 +86,8 @@ test_that("spatialdata (Python) can read the updated table", {
     
     expect_contains(res$obs, c("Sample", "index"))
     # TODO: these reticulate calls only fail in GHA
-    #       for now, we only check if sd store is opened and 
+    #       for now, we only check if sd store is opened and
     #       obs columns are passed
-    # expect_contains(res$layers, "new")
-    # expect_equal(res$index, seq_len(ncol(t0)))
+    expect_contains(res$layers, "new")
+    expect_equal(res$index, seq_len(ncol(t0)))
 })
