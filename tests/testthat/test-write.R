@@ -17,7 +17,7 @@ t0 <- table(sd, 1)
 t0[["Sample"]] <- "Sample"
 t0[["index"]] <- seq_len(ncol(t0))
 assay(t0) <- as.matrix(assay(t0)) * 2
-assay(t0, "new") <- as.matrix(assay(t0)) * 3
+assay(t0, "new") <- as.matrix(assay(t0))
 a0 <- sapply(assayNames(t0), \(a) as.matrix(assay(t0, a)), simplify=FALSE)
 table(sd,1) <- t0
 
