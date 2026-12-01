@@ -53,52 +53,8 @@ testthat::skip_if_not_installed("reticulate")
 testthat::skip_if_not_installed("withr")
 
 test_that("spatialdata (Python) can read the updated table", {
+    # runs in a separate R process, so only return plain R objects
     sd_env <- setupBasiliskEnv()
-    # proc <- basilisk::basiliskStart(sd_env, shared=FALSE, fork=FALSE)
-    # withr::defer(basilisk::basiliskStop(proc))
-
-    # # runs in a separate R process, so only return plain R objects
-    # res <- basilisk::basiliskRun(proc, function(path) {
-    #     sd <- reticulate::import("spatialdata")
-    #     bi <- reticulate::import_builtins()
-    #     ad <- sd$read_zarr(path)$tables[["table"]]
-    #     print(ad$layers$keys())
-    #     # TODO: these reticulate calls only fail in GHA
-    #     #       for now, we only check if sd store is opened and 
-    #     #       obs columns are passed
-    #     # list(
-    #     #     obs=ad$obs_keys(),
-    #     #     layers=bi$list(ad$layers$keys()),
-    #     #     index=as.vector(ad$obs_vector("index")))
-    #     list(obs=ad$obs_keys())
-    # }, path=zs_new)
-    
-    # res <- basilisk::basiliskRun(proc, function(path) {
-    #     sd  <- reticulate::import("spatialdata", convert = FALSE)
-    #     bi  <- reticulate::import_builtins(convert = FALSE)
-    #     p2r <- reticulate::py_to_r
-    #     ad  <- sd$read_zarr(path)$tables[["table"]]
-    #     list(
-    #         obs    = p2r(ad$obs_keys()),
-    #         layers = p2r(bi$list(ad$layers$keys())),
-    #         index  = as.vector(p2r(ad$obs_vector("index"))))
-    # }, path = zs_new)
-    # 
-    # expect_contains(res$obs, c("Sample", "index"))
-    # # TODO: these reticulate calls only fail in GHA
-    # #       for now, we only check if sd store is opened and
-    # #       obs columns are passed
-    # expect_contains(res$layers, "new")
-    # expect_equal(res$index, seq_len(ncol(t0)))
-    
-    # res <- with_python({
-    #     ad <- sd$read_zarr(path)$tables[["table"]]
-    #     list(
-    #         obs    = p2r(ad$obs_keys()),
-    #         layers = p2r(bi$list(ad$layers$keys())),
-    #         index  = as.vector(p2r(ad$obs_vector("index"))))
-    # }, path = zs_new, env = sd_env)
-    
     res <- with_python({
         sd  <- reticulate::import("spatialdata", convert = FALSE)
         ad  <- reticulate::import("anndata", convert = FALSE)
