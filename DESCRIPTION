@@ -38,7 +38,7 @@ Imports:
     graph,
     Matrix,
     methods,
-    Rarr,
+    Rarr (>= 2.3.11),
     RBGL,
     rlang,
     sf,
