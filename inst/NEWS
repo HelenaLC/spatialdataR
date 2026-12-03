@@ -9,6 +9,7 @@ changes in devel
 - `path()` now returns only the source path of the SpatialData store while 
   the path of the elements are accessed as before, e.g. path(table(sd)) (#304)
 - reading from S3 no longer fails with a multiscale validation error
+- points with 3 dimensions (x,y,z) are now supported
 
 changes in version 0.99.47
 
