@@ -613,7 +613,7 @@ rbind(native=unlist(xy), scaled=unlist(yx))
 sessionInfo()
 ```
 
-    ## R Under development (unstable) (2026-11-28 r91005)
+    ## R Under development (unstable) (2026-12-02 r91021)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -636,9 +636,9 @@ sessionInfo()
     ## 
     ## other attached packages:
     ##  [1] SingleCellExperiment_1.37.0 SummarizedExperiment_1.45.0
-    ##  [3] Biobase_2.75.0              GenomicRanges_1.67.0       
+    ##  [3] Biobase_2.75.1              GenomicRanges_1.67.0       
     ##  [5] Seqinfo_1.5.0               IRanges_2.49.0             
-    ##  [7] S4Vectors_0.53.0            BiocGenerics_0.61.0        
+    ##  [7] S4Vectors_0.53.1            BiocGenerics_0.61.1        
     ##  [9] generics_0.1.4              MatrixGenerics_1.27.0      
     ## [11] matrixStats_1.5.0           spatialdataR_1.1.0         
     ## [13] BiocStyle_2.43.0           
@@ -656,20 +656,20 @@ sessionInfo()
     ## [28] purrr_1.2.2         desc_1.4.3          R.oo_1.27.1        
     ## [31] grid_4.7.0          e1071_1.7-17        cli_3.6.6          
     ## [34] rmarkdown_2.32      crayon_1.5.3        ragg_1.5.2         
-    ## [37] otel_0.3.0          DBI_1.3.0           cachem_1.1.0       
+    ## [37] otel_0.3.0          DBI_1.4.0           cachem_1.1.0       
     ## [40] proxy_0.4-29        BiocManager_1.30.27 XVector_0.55.0     
     ## [43] vctrs_0.7.3         Matrix_1.7-6        jsonlite_2.0.0     
     ## [46] bookdown_0.48       RBGL_1.91.0         Rgraphviz_2.59.0   
-    ## [49] systemfonts_1.3.4   jquerylib_0.1.4     units_1.0-1        
+    ## [49] systemfonts_1.3.5   jquerylib_0.1.4     units_1.0-1        
     ## [52] glue_1.8.1          pkgdown_2.2.1       ZarrArray_1.3.1    
-    ## [55] Rarr_2.3.6          tibble_3.3.1        pillar_1.11.1      
+    ## [55] Rarr_2.2.1          tibble_3.3.1        pillar_1.11.1      
     ## [58] htmltools_0.5.9     graph_1.93.0        R6_2.6.1           
     ## [61] dbplyr_2.6.0        httr2_1.3.0         wk_0.9.5           
     ## [64] textshaping_1.1.0   evaluate_1.0.5      lattice_0.23-1     
     ## [67] R.methodsS3_1.8.2   png_0.1-9           duckspatial_1.4.0  
     ## [70] paws.common_0.9.0   bslib_0.12.0        class_7.3-24       
     ## [73] Rcpp_1.1.2          uuid_1.2-2          SparseArray_1.15.0 
-    ## [76] anndataR_1.5.0      xfun_0.62           fs_2.1.0           
+    ## [76] anndataR_1.5.0      xfun_0.63           fs_2.1.0           
     ## [79] pkgconfig_2.0.3
 
 ### References

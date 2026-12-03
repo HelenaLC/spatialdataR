@@ -127,9 +127,9 @@ library(SingleCellExperiment)
 #> The following object is masked from ‘package:MatrixGenerics’:
 #> 
 #>     rowMedians
-#> The following objects are masked from ‘package:matrixStats’:
+#> The following object is masked from ‘package:matrixStats’:
 #> 
-#>     anyMissing, rowMedians
+#>     rowMedians
 x <- file.path("extdata", "blobs.zarr")
 x <- system.file(x, package="spatialdataR")
 x <- readSpatialData(x, tables=FALSE)
