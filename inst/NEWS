@@ -15,6 +15,7 @@ changes in devel
   (#310).
 - added `writeTable()` for updating existing table elements in the SpatialData
   store (#301)
+- points with 3 dimensions (x,y,z) are now supported (#297).
 
 changes in version 0.99.47
 
