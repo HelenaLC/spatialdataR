@@ -177,7 +177,7 @@ setMethod("translation",
     f <- match.arg(f)
     n <- length(axes(x))
     map <- list(
-        len=c(scale=n, rotate=1, translation=n, affine=n),
+        len=c(scale=n, rotate=1, translation=n),
         ids=c(scale=1, rotate=0, translation=0, affine=1),
         fns=c(scale="ST_Scale",
             rotate="ST_Rotate", 
@@ -188,7 +188,13 @@ setMethod("translation",
     if (f != "affine") {
         stopifnot(length(t) == map$len[f]) 
     } else {
-        stopifnot(dim(t) == map$len[f]+c(0,1))
+        # Affine: always a matrix with n rows and n+1 columns
+        stopifnot(
+            is.matrix(t),
+            ncol(t) == nrow(t) + 1,
+            # We can do a 2D or a 3D affine of 3D point set
+            nrow(t) <= n
+        )
     }
     stopifnot(
         is.numeric(t), is.finite(t), 
