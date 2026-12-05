@@ -613,7 +613,7 @@ rbind(native=unlist(xy), scaled=unlist(yx))
 sessionInfo()
 ```
 
-    ## R Under development (unstable) (2026-12-02 r91021)
+    ## R Under development (unstable) (2026-12-04 r91029)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -635,7 +635,7 @@ sessionInfo()
     ## [8] base     
     ## 
     ## other attached packages:
-    ##  [1] SingleCellExperiment_1.37.0 SummarizedExperiment_1.45.0
+    ##  [1] SingleCellExperiment_1.37.1 SummarizedExperiment_1.45.0
     ##  [3] Biobase_2.75.1              GenomicRanges_1.67.0       
     ##  [5] Seqinfo_1.5.0               IRanges_2.49.0             
     ##  [7] S4Vectors_0.53.1            BiocGenerics_0.61.1        
@@ -644,10 +644,10 @@ sessionInfo()
     ## [13] BiocStyle_2.43.0           
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] tidyselect_1.2.1    grumpy_0.2.0        blob_1.3.0         
+    ##  [1] tidyselect_1.2.1    grumpy_1.0.0        blob_1.3.0         
     ##  [4] dplyr_1.2.1         R.utils_2.13.0      fastmap_1.2.0      
     ##  [7] duckdb_2.0.1        digest_0.6.39       lifecycle_1.0.5    
-    ## [10] sf_1.1-3            paws.storage_0.11.0 magrittr_2.0.5     
+    ## [10] sf_1.1-4            paws.storage_0.11.0 magrittr_2.0.5     
     ## [13] compiler_4.7.0      rlang_1.3.0         sass_0.5.0         
     ## [16] tools_4.7.0         yaml_2.3.12         knitr_1.52         
     ## [19] S4Arrays_1.15.0     htmlwidgets_1.6.4   classInt_0.4-11    
@@ -662,7 +662,7 @@ sessionInfo()
     ## [46] bookdown_0.48       RBGL_1.91.0         Rgraphviz_2.59.0   
     ## [49] systemfonts_1.3.5   jquerylib_0.1.4     units_1.0-1        
     ## [52] glue_1.8.1          pkgdown_2.2.1       ZarrArray_1.3.1    
-    ## [55] Rarr_2.2.1          tibble_3.3.1        pillar_1.11.1      
+    ## [55] Rarr_2.3.11         tibble_3.3.1        pillar_1.11.1      
     ## [58] htmltools_0.5.9     graph_1.93.0        R6_2.6.1           
     ## [61] dbplyr_2.6.0        httr2_1.3.0         wk_0.9.5           
     ## [64] textshaping_1.1.0   evaluate_1.0.5      lattice_0.23-1     
