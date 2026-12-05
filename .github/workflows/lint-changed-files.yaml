@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-      R_BIOC_VERSION: "3.24"
+      R_BIOC_VERSION: "3.25"
     steps:
       - uses: actions/checkout@v7
         with:
