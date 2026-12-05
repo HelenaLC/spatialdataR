@@ -37,7 +37,7 @@ test_that("readSpatialData()", {
 
 test_that("read from S3", {
     skip_if_not(httpfs_available)
-    pa <- "https://s3.embl.de/csama2026/BC_xenium_sdata_AL_LR.zarr"
+    pa <- "https://s3.embl.de/spatialdata-demo/BC_10x_xenium_sdata.zarr"
     x <- readSpatialData(pa, tables=FALSE)
     expect_s4_class(x, "SpatialData")
     expect_length(images(x), 2)
@@ -47,7 +47,7 @@ test_that("read from S3", {
     expect_length(tables(x), 0)
 
     # reading single element works & returns the same
-    pa <- "https://s3.embl.de/csama2026/BC_xenium_sdata_AL_LR.zarr/images/he_image"
+    pa <- "https://s3.embl.de/spatialdata-demo/BC_10x_xenium_sdata.zarr/images/he_image"
     img <- readImage(pa)
     expect_identical(img, images(x)[[1]])
 })
