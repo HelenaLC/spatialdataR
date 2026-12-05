@@ -8,6 +8,7 @@ changes in devel
   as `blobs_v2.zarr` (#302)
 - `path()` now returns only the source path of the SpatialData store while 
   the path of the elements are accessed as before, e.g. path(table(sd)) (#304)
+- reading from S3 no longer fails with a multiscale validation error
 - added `writeTable()` for updating existing table elements in the SpatialData
   store (#301)
 
