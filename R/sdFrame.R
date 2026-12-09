@@ -44,7 +44,7 @@
 #' pa <- list.dirs(
 #'   file.path(zs, "points"), 
 #'   recursive=FALSE, full.names=TRUE)
-#' (x <- readPoint(pa))
+#' (x <- readPoint(pa[1]))
 #' 
 #' y <- filter(x,
 #'   genes == "gene_b",
