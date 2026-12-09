@@ -37,7 +37,7 @@ duckdb::dbDisconnect(conn)
 ### Introduction
 
 The
-*[spatialdataR](https://bioconductor.org/packages/3.24/spatialdataR)*
+*[spatialdataR](https://bioconductor.org/packages/3.25/spatialdataR)*
 package provides an R interface to Python’s
 [spatialdata](https://spatialdata.scverse.org) framework for unified
 handling of spatial omics data, including tabular annotations, vector-
@@ -66,8 +66,8 @@ tabular data within a single coherent framework.
 arrays (e.g., immunofluorescent images or segmentation masks). They are
 represented as `SpatialDataImage/Label` objects that, in turn, inherit
 from `SpatialDataArray`. These are backed by a list of `ZarrArray`s via
-*[Rarr](https://bioconductor.org/packages/3.24/Rarr)* and
-*[ZarrArray](https://bioconductor.org/packages/3.24/ZarrArray)*,
+*[Rarr](https://bioconductor.org/packages/3.25/Rarr)* and
+*[ZarrArray](https://bioconductor.org/packages/3.25/ZarrArray)*,
 enabling chunked, on-disk access.
 
 **Points/shapes** represent spatial coordinates and geometric regions
@@ -79,7 +79,7 @@ enabling efficient lazy handling.
 **Tables** store functional annotations or information that has been
 aggregated across layers (e.g., gene $`\times`$ cell data). They are
 currently represented as in-memory
-*[SingleCellExperiment](https://bioconductor.org/packages/3.24/SingleCellExperiment)*
+*[SingleCellExperiment](https://bioconductor.org/packages/3.25/SingleCellExperiment)*
 objects; delayed, Zarr-backed handling of assay data is under active
 development.
 
@@ -243,9 +243,9 @@ show(d)
 For single-cell and spatial omics datasets, functional annotations are
 commonly stored as [AnnData](https://anndata.readthedocs.io) objects in
 Python. In R, we use
-*[anndataR](https://bioconductor.org/packages/3.24/anndataR)* (Deconinck
+*[anndataR](https://bioconductor.org/packages/3.25/anndataR)* (Deconinck
 et al. 2025) to read these Zarr-backed `AnnData` as
-*[SingleCellExperiment](https://bioconductor.org/packages/3.24/SingleCellExperiment)*(s).
+*[SingleCellExperiment](https://bioconductor.org/packages/3.25/SingleCellExperiment)*(s).
 
 A `table` can link to one or more `label` or `shape` (but not other
 layers), whereby internal metadata (`spatialdata_attrs`) are used to
@@ -599,7 +599,7 @@ rbind(native=unlist(xy), scaled=unlist(yx))
 - [SpatialData.data](https://github.com/HelenaLC/SpatialData.data):
   companion package with example datasets from different platforms,
   including use of
-  *[BiocFileCache](https://bioconductor.org/packages/3.24/BiocFileCache)*
+  *[BiocFileCache](https://bioconductor.org/packages/3.25/BiocFileCache)*
   for efficient data management.
 
 - [SpatialData.demo](https://github.com/HelenaLC/SpatialData.demo):
@@ -613,7 +613,7 @@ rbind(native=unlist(xy), scaled=unlist(yx))
 sessionInfo()
 ```
 
-    ## R Under development (unstable) (2026-12-04 r91029)
+    ## R Under development (unstable) (2026-12-08 r91044)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -662,7 +662,7 @@ sessionInfo()
     ## [46] bookdown_0.48       RBGL_1.91.0         Rgraphviz_2.59.0   
     ## [49] systemfonts_1.3.5   jquerylib_0.1.4     units_1.0-1        
     ## [52] glue_1.8.1          pkgdown_2.2.1       ZarrArray_1.3.1    
-    ## [55] Rarr_2.3.11         tibble_3.3.1        pillar_1.11.1      
+    ## [55] Rarr_2.3.13         tibble_3.3.1        pillar_1.11.1      
     ## [58] htmltools_0.5.9     graph_1.93.0        R6_2.6.1           
     ## [61] dbplyr_2.6.0        httr2_1.3.0         wk_0.9.5           
     ## [64] textshaping_1.1.0   evaluate_1.0.5      lattice_0.23-1     
