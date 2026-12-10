@@ -58,6 +58,7 @@ writeTable <- function(x, i = NULL) {
     # the source is left untouched if writing fails
     pa <- path(sce)
     tmp <- tempfile(fileext = ".zarr")
+    on.exit(unlink(tmp, recursive=TRUE)
     xm <- if ("X" %in% assayNames(sce)) "X"
     anndataR::write_zarr(sce, path=tmp, mode="w",
                          x_mapping=xm, zarr_format=3)
