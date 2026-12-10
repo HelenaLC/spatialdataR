@@ -78,14 +78,14 @@ readLabel <- function(x, ...) {
 #' @importFrom dplyr sql
 #' @export
 readPoint <- function(x, ...) {
-    pq <- file.path(x, "points.parquet", "part.0.parquet")
+    pq <- file.path(x, "points.parquet", "*.parquet")
     md <- read_zarr_attributes(x)
     ax <- unlist(md$axes)
     df <- ddbs_open_dataset(pq, conn=.conn()) |>
         mutate(geometry=sql(sprintf("ST_Point(%s, %s)", ax[1], ax[2]))) |>
         as_duckspatial_df(crs=NA_character_) |>
         select(-all_of(ax))
-    attr(df, "source_path") <- pq
+    attr(df, "source_path") <- dirname(pq)
     SpatialDataPoint(data=df, meta=SpatialDataAttrs(md))
 }
 
