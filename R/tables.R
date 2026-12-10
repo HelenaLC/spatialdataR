@@ -77,13 +77,12 @@ setMethod("meta", c("SingleCellExperiment"),
     "invalid 'i'; should be a character ",
     "string specifying an element in 'x'")
 
-# instances of shape element 'x' as seen by a table with
-# instance key 'ik': the element's own key comes first,
-# then its column named 'ik', then row positions
+# instances of shape element 'x' as seen by a table with instance
+# key 'ik': same as 'instances(x)', except that shapes without a
+# key of their own are matched on their column named 'ik', if any
 .shape_instances <- \(x, ik) {
     k <- tryCatch(instance_key(x), error=\(e) NULL)
-    if (is.null(k) && ik %in% names(x)) k <- ik
-    if (is.null(k)) seq_along(x) else x[[k]]
+    if (is.null(k) && ik %in% names(x)) x[[ik]] else instances(x)
 }
 
 # has ----

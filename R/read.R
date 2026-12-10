@@ -117,16 +117,17 @@ readShape <- function(x, ...) {
 # name of the column that holds the index in a
 # .parquet file written by pandas; NULL if there is none
 #' @importFrom DBI dbGetQuery
+#' @importFrom jsonlite parse_json
 .pq_index <- \(pq) {
-    q <- paste(
-        "SELECT json_array_length(ix) AS n, json_type(ix->0) AS typ,",
-        "ix->>0 AS ik FROM (SELECT",
-        "TRY_CAST(decode(value) AS JSON)->'index_columns' AS ix",
-        "FROM parquet_kv_metadata(?) WHERE key = 'pandas'::BLOB)")
-    ix <- dbGetQuery(.conn(), q, params=list(pq))
+    # the metadata are in the file's footer,
+    # so the data aren't read (or downloaded)
+    q <- "SELECT value FROM parquet_kv_metadata(?) WHERE key = 'pandas'::BLOB"
+    md <- dbGetQuery(.conn(), q, params=list(pq))$value
+    if (length(md) != 1) return(NULL)
+    ix <- tryCatch(error=\(e) NULL, parse_json(
+        rawToChar(md[[1]]), simplifyVector=TRUE)[["index_columns"]])
     # a range index is listed as a dictionary, not by name
-    ok <- nrow(ix) == 1 && isTRUE(ix$n == 1 && ix$typ == "VARCHAR")
-    if (ok) ix$ik
+    if (is.character(ix) && length(ix) == 1) ix
 }
 
 #' @export

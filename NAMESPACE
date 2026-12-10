@@ -216,6 +216,7 @@ importFrom(graph,
   nodeData,
   nodes
 )
+importFrom(jsonlite,parse_json)
 importFrom(methods,
   "slot<-",
   as,
