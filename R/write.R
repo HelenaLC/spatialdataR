@@ -10,7 +10,7 @@
 #'   path to a \code{SpatialData}-.zarr store.
 #' @param i table element
 #'
-#' @return NULL
+#' @returns The `SpatialData` object passed in `x` (invisibly)
 #'
 #' @examples
 #' # Write support is only for SpatialData stores associated with Zarr v3
