@@ -613,7 +613,7 @@ rbind(native=unlist(xy), scaled=unlist(yx))
 sessionInfo()
 ```
 
-    ## R Under development (unstable) (2026-12-08 r91044)
+    ## R Under development (unstable) (2026-12-09 r91045)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -655,10 +655,10 @@ sessionInfo()
     ## [25] abind_1.4-8         KernSmooth_2.23-27  withr_3.0.3        
     ## [28] purrr_1.2.2         desc_1.4.3          R.oo_1.27.1        
     ## [31] grid_4.7.0          e1071_1.7-17        cli_3.6.6          
-    ## [34] rmarkdown_2.32      crayon_1.5.3        ragg_1.5.2         
+    ## [34] rmarkdown_2.32      crayon_1.5.3        ragg_1.6.0         
     ## [37] otel_0.3.0          DBI_1.4.0           cachem_1.1.0       
     ## [40] proxy_0.4-29        BiocManager_1.30.27 XVector_0.55.0     
-    ## [43] vctrs_0.7.3         Matrix_1.7-6        jsonlite_2.0.0     
+    ## [43] vctrs_0.7.3         Matrix_1.7-7        jsonlite_2.0.0     
     ## [46] bookdown_0.48       RBGL_1.91.0         Rgraphviz_2.59.0   
     ## [49] systemfonts_1.3.5   jquerylib_0.1.4     units_1.0-1        
     ## [52] glue_1.8.1          pkgdown_2.2.1       ZarrArray_1.3.1    
