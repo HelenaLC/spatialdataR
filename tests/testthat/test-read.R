@@ -75,3 +75,21 @@ test_that("read from S3", {
     img <- readImage(pa)
     expect_identical(img, images(x)[[1]])
 })
+
+test_that("multipart parquets are read entirely", {
+    # https://github.com/HelenaLC/spatialdataR/issues/287
+    p <- withr::local_tempfile()
+    dir.create(p)
+    file.copy(x, p, recursive=TRUE)
+    p <- file.path(p, "blobs.zarr")
+    pp <- file.path(p, "points", "blobs_points")
+    arrow::open_dataset(file.path(pp, "points.parquet", "part.0.parquet")) |>
+        arrow::write_dataset(file.path(pp, "points.parquet"),
+                             max_rows_per_file = 50, 
+                             basename_template = "part.{i}.parquet")
+    expect_true(length(list.files(pp)) > 1)
+    expect_identical(
+        readPoint(pp) |> data() |> collect(),
+        readPoint(file.path(x, "points", "blobs_points")) |> data() |> collect()
+    )
+})
