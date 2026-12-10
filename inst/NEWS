@@ -10,7 +10,9 @@ changes in devel
   the path of the elements are accessed as before, e.g. path(table(sd)) (#304)
 - reading from S3 no longer fails with a multiscale validation error
 - cell metadata (`colData()` of the `table` element) is no longer dropped when
-  no key linking it to other layers is found.
+  no key linking it to other layers is found (#308).
+- `readPoint()` no longer incorrectly ignores data from multipart parquet files
+  (#310).
 
 changes in version 0.99.47
 
