@@ -81,11 +81,22 @@ readPoint <- function(x, ...) {
     pq <- file.path(x, "points.parquet", "*.parquet")
     md <- read_zarr_attributes(x)
     ax <- unlist(md$axes)
-    df <- ddbs_open_dataset(pq, conn=.conn()) |>
+    src <- dirname(pq)
+    conn <- .conn()
+    s3_client <- Rarr:::.create_s3_client(path = x)
+    if (!is.null(s3_client)) {
+        # To use globbing on remote stores, we need to use the S3
+        # API.
+        ep <- sub("/$", "", s3_client$.internal$config$endpoint)
+        pq <- paste0("s3://", sub("^(https?://[^/]+/)", "", pq))
+        DBI::dbExecute(conn, sprintf("SET s3_endpoint='%s'", ep))
+        DBI::dbExecute(conn, "SET s3_url_style=path")
+    }
+    df <- ddbs_open_dataset(pq, conn=conn) |>
         mutate(geometry=sql(sprintf("ST_Point(%s, %s)", ax[1], ax[2]))) |>
         as_duckspatial_df(crs=NA_character_) |>
         select(-all_of(ax))
-    attr(df, "source_path") <- dirname(pq)
+    attr(df, "source_path") <- src
     SpatialDataPoint(data=df, meta=SpatialDataAttrs(md))
 }
 
