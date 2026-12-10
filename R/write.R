@@ -45,8 +45,7 @@ writeTable <- function(x, i = NULL) {
     if(version(sce) !="0.2") 
         stop("Updates can only be performed on tables with version 0.2!")
     # move 'int_colData' columns back to 'colData' (reverse of 'readTable')
-    nm <- "spatialdata_attrs"
-    md <- int_metadata(sce)[[nm]]
+    md <- meta(sce)
     icd <- int_colData(sce)
     cd <- cbind(icd[names(icd) %in% unlist(md)], colData(sce))
     rownames(cd) <- colnames(sce)
