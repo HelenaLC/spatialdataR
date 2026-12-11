@@ -147,8 +147,10 @@ test_that("crop,sdArray w/ affine", {
     # (y, x), i.e., x' = 40x + 50y + 60 and y' = 10x + 20y + 30
     md <- meta(l)
     k <- match("affine", CTname(l))
-    md$multiscales[[1]]$coordinateTransformations[[k]]$input$axes <- NULL
-    md$multiscales[[1]]$coordinateTransformations[[k]]$output$axes <- NULL
+    ms <- .ome_root(md)$multiscales
+    ms[[1]]$coordinateTransformations[[k]]$input$axes <- NULL
+    ms[[1]]$coordinateTransformations[[k]]$output$axes <- NULL
+    .ome_root(md)$multiscales <- ms
     meta(l) <- md
     m <- rbind(c(40, 50, 60), c(10, 20, 30))
     expect_identical(dim(g(l, "affine", m)), c(15L, 23L))
