@@ -2,8 +2,8 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  SpatialData: SpatialData.html
-last_built: 2026-12-11T09:33Z
+  spatialdataR: spatialdataR.html
+last_built: 2026-12-11T10:05Z
 urls:
   reference: https://helenalc.github.io/spatialdataR/reference
   article: https://helenalc.github.io/spatialdataR/articles
