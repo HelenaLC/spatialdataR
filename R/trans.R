@@ -177,7 +177,7 @@ setMethod("translation",
     f <- match.arg(f)
     n <- length(axes(x))
     map <- list(
-        len=c(scale=n, rotate=1, translation=n, affine=n),
+        len=c(scale=n, rotate=1, translation=n),
         ids=c(scale=1, rotate=0, translation=0, affine=1),
         fns=c(scale="ST_Scale",
             rotate="ST_Rotate", 
@@ -188,7 +188,13 @@ setMethod("translation",
     if (f != "affine") {
         stopifnot(length(t) == map$len[f]) 
     } else {
-        stopifnot(dim(t) == map$len[f]+c(0,1))
+        # Affine: always a matrix with n rows and n+1 columns
+        stopifnot(
+            is.matrix(t),
+            ncol(t) == nrow(t) + 1,
+            # We can do a 2D or a 3D affine of 3D point set
+            nrow(t) <= n
+        )
     }
     stopifnot(
         is.numeric(t), is.finite(t), 
@@ -208,8 +214,16 @@ setMethod("translation",
         data(x) <- mutate(data(x), radius=!!t[1]*radius)
     
     # dynamic injection 'ST_*(geo, v1, v2, ...)'
+    fn <- map$fns[f]
     v <- switch(f, rotate=t*pi/180, t) # radians
-    data(x) <- mutate(data(x), geometry=!!call2(map$fns[f], quote(geometry), !!!v))
+    # 'ST_Translate' does not handle 3D translations correctly, so use
+    # 'ST_Affine' with an identity linear part and the offsets instead
+    # TODO: Verify and report upstream (duckdb/duckdb-spatial) if confirmed.
+    if (f == "translation" && n == 3) {
+        fn <- "ST_Affine"
+        v <- c(1, 0, 0, 0, 1, 0, 0, 0, 1, v)
+    }
+    data(x) <- mutate(data(x), geometry=!!call2(fn, quote(geometry), !!!v))
     return(x)
 }
 

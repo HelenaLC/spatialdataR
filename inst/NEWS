@@ -13,6 +13,7 @@ changes in devel
   no key linking it to other layers is found (#308).
 - `readPoint()` no longer incorrectly ignores data from multipart parquet files
   (#310).
+- points with 3 dimensions (x,y,z) are now supported (#297).
 
 changes in version 0.99.47
 
