@@ -229,7 +229,7 @@ setMethod("translation",
     # skip identity
     id <- switch(f, 
         rotate=(t %% 360 == 0), 
-        affine=all(t == cbind(diag(n), 0)),
+        affine=all(t == cbind(diag(nrow(t)), 0)),
         all(t == map$ids[f]))
     if (id) return(x)
 
