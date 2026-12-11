@@ -14,6 +14,12 @@
 #'   to skip a layer, or a integer vector specifying which elements to read.
 #' @param ... option arguments passed to and from other methods.
 #'
+#' @details
+#' The instances of a shape element are identified by the index of the
+#' \code{GeoDataFrame} it was written from. If the .parquet file stores
+#' that index as a column, \code{readShape} uses it as the element's
+#' \code{instance_key}, so that tables are matched by id.
+#'
 #' @return
 #' \itemize{
 #' \item{For \code{readSpatialData}, a \code{SpatialData}.},
@@ -110,7 +116,30 @@ readShape <- function(x, ...) {
     pq <- file.path(x, "shapes.parquet")
     df <- ddbs_open_dataset(pq, conn=.conn(), crs=NA_character_)
     attr(df, "source_path") <- pq
+    # instances are identified by the index of the GeoDataFrame;
+    # if stored as a column, use that as the instance key
+    if (is.null(md$spatialdata_attrs$instance_key)) {
+        ik <- .pq_index(pq)
+        if (isTRUE(ik %in% colnames(df)))
+            md$spatialdata_attrs$instance_key <- ik
+    }
     SpatialDataShape(data=df, meta=SpatialDataAttrs(md))
+}
+
+# name of the column that holds the index in a
+# .parquet file written by pandas; NULL if there is none
+#' @importFrom DBI dbGetQuery
+#' @importFrom jsonlite parse_json
+.pq_index <- \(pq) {
+    # the metadata are in the file's footer,
+    # so the data aren't read (or downloaded)
+    q <- "SELECT value FROM parquet_kv_metadata(?) WHERE key = 'pandas'::BLOB"
+    md <- dbGetQuery(.conn(), q, params=list(pq))$value
+    if (length(md) != 1) return(NULL)
+    ix <- tryCatch(error=\(e) NULL, parse_json(
+        rawToChar(md[[1]]), simplifyVector=TRUE)[["index_columns"]])
+    # a range index is listed as a dictionary, not by name
+    if (is.character(ix) && length(ix) == 1) ix
 }
 
 #' @export
