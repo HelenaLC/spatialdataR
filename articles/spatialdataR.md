@@ -238,6 +238,83 @@ show(d)
     ## y 64 32 16
     ## x 64 32 16
 
+### Writing Elements
+
+Changes made to a `SpatialData` object in R exist in memory only. For
+`table` elements,
+[`writeTable()`](https://helenalc.github.io/spatialdataR/reference/writeSpatialData.md)
+persists such changes by replacing the table stored on disk with its
+current in-memory version, leaving all other elements untouched.
+
+**Note:** Writing to `SpatialData` stores is currently experimental and
+only supported for the Zarr v3 format. Moreover,
+[`writeTable()`](https://helenalc.github.io/spatialdataR/reference/writeSpatialData.md)
+can only update existing `table` elements; writing new `table` elements,
+or any `image`, `label`, `point` or `shape` elements, is not yet
+supported.
+
+We first copy the store to a temporary location to make updates later:
+
+``` r
+
+# copy store to temporary location
+dir.create(td <- tempfile())
+invisible(file.copy(zs, td, recursive=TRUE))
+zsn <- file.path(td, basename(zs))
+
+# read store
+sdn <- readSpatialData(zsn)
+```
+
+We now update the `table` by adding a new cell-level annotation,
+`group`, and assign it back into the object. At this point, the changes
+are only present in memory; the store is still unchanged:
+
+``` r
+
+# modify table
+sce <- table(sdn, 1)
+sce$group <- rep(c("A", "B"), length.out=ncol(sce))
+
+# assign back into the object
+table(sdn, 1) <- sce
+```
+
+[`writeTable()`](https://helenalc.github.io/spatialdataR/reference/writeSpatialData.md)
+then writes the update to the store, and reading the store afresh shows
+that the changes were persisted:
+
+``` r
+
+# write table to disk
+writeTable(sdn, i=1)
+
+# re-read store to verify
+sdn <- readSpatialData(zsn)
+(sce <- table(sdn, 1))
+```
+
+    ## class: SingleCellExperiment 
+    ## dim: 3 10 
+    ## metadata(0):
+    ## assays(1): X
+    ## rownames(3): channel_0_sum channel_1_sum channel_2_sum
+    ## rowData names(0):
+    ## colnames(10): 3 4 ... 15 16
+    ## colData names(1): group
+    ## reducedDimNames(0):
+    ## mainExpName: NULL
+    ## altExpNames(0):
+
+``` r
+
+table(sce$group)
+```
+
+    ## 
+    ## A B 
+    ## 5 5
+
 ## Annotations
 
 For single-cell and spatial omics datasets, functional annotations are
@@ -613,7 +690,7 @@ rbind(native=unlist(xy), scaled=unlist(yx))
 sessionInfo()
 ```
 
-    ## R Under development (unstable) (2026-12-10 r91052)
+    ## R Under development (unstable) (2026-12-13 r91077)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -650,8 +727,8 @@ sessionInfo()
     ## [10] sf_1.1-4            paws.storage_0.11.0 magrittr_2.0.5     
     ## [13] compiler_4.7.0      rlang_1.3.0         sass_0.5.0         
     ## [16] tools_4.7.0         yaml_2.3.12         knitr_1.52         
-    ## [19] S4Arrays_1.15.1     htmlwidgets_1.6.4   classInt_0.4-11    
-    ## [22] curl_8.2.0          reticulate_1.47.0   DelayedArray_0.41.0
+    ## [19] S4Arrays_1.15.2     htmlwidgets_1.6.4   classInt_0.4-11    
+    ## [22] curl_8.3.0          reticulate_1.47.0   DelayedArray_0.41.0
     ## [25] abind_1.4-8         KernSmooth_2.23-27  withr_3.0.3        
     ## [28] purrr_1.2.2         desc_1.4.3          R.oo_1.27.1        
     ## [31] grid_4.7.0          e1071_1.7-17        cli_3.6.6          
@@ -660,7 +737,7 @@ sessionInfo()
     ## [40] proxy_0.4-29        BiocManager_1.30.27 XVector_0.55.0     
     ## [43] vctrs_0.7.4         Matrix_1.7-7        jsonlite_2.0.0     
     ## [46] bookdown_0.48       RBGL_1.91.0         Rgraphviz_2.59.0   
-    ## [49] systemfonts_1.3.6   jquerylib_0.1.4     units_1.0-1        
+    ## [49] systemfonts_1.3.6   jquerylib_0.1.4     units_1.1-0        
     ## [52] glue_1.8.1          pkgdown_2.2.1       ZarrArray_1.3.1    
     ## [55] Rarr_2.3.13         tibble_3.3.1        pillar_1.11.1      
     ## [58] htmltools_0.5.9     graph_1.93.0        R6_2.6.1           

@@ -196,6 +196,14 @@
 
   Retrieve versions of `SpatialData` elements
 
+- [`writeTable()`](https://helenalc.github.io/spatialdataR/reference/writeSpatialData.md)
+  : Writing \`SpatialData\` components
+
+## Write SpatialData
+
+- [`writeTable()`](https://helenalc.github.io/spatialdataR/reference/writeSpatialData.md)
+  : Writing \`SpatialData\` components
+
 ## Example datasets
 
 - [`blobs`](https://helenalc.github.io/spatialdataR/reference/blobs.md)
