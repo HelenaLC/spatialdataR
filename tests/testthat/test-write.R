@@ -8,7 +8,7 @@ test_that("Only existing table elements are rewritten", {
 
 # copy store to temporary location
 td <- withr::local_tempdir()
-expect_true(file.copy(zs, td, recursive=TRUE))
+file.copy(zs, td, recursive=TRUE)
 zs_new <- file.path(td, basename(zs))
 sd <- readSpatialData(zs_new)
 
@@ -22,9 +22,12 @@ a0 <- sapply(assayNames(t0), \(a) as.matrix(assay(t0, a)), simplify=FALSE)
 table(sd,1) <- t0
 
 # write table back to disk
-expect_s4_class(writeTable(sd, i=1), "SpatialData")
+sd <- writeTable(sd, i=1)
 
 test_that("writeTable round-trips a table element", {
+    
+    # check class
+    expect_s4_class(sd, "SpatialData")
     
     # compare table metadata
     expect_identical(
@@ -41,11 +44,11 @@ test_that("writeTable round-trips a table element", {
     # re-read & compare in R
     sd <- readSpatialData(zs_new)
     t1 <- table(sd, 1)
-    expect_equal(colData(t1), colData(t0))
-    expect_equal(dimnames(t1), dimnames(t0))
+    expect_identical(colData(t1), colData(t0))
+    expect_identical(dimnames(t1), dimnames(t0))
     expect_setequal(assayNames(t1), assayNames(t0))
     a1 <- sapply(assayNames(t0), \(a) as.matrix(assay(t1, a)), simplify=FALSE)
-    expect_equal(a1, a0)
+    expect_identical(a1, a0)
 })
 
 test_that("spatialdata (Python) can read the updated table", {
@@ -70,7 +73,7 @@ test_that("spatialdata (Python) can read the updated table", {
     }, path = zs_new, env = sd_env)
     
     expect_contains(res$obs, c("sample", "index"))
-    expect_equal(res$sample, rep("sample", ncol(t0)))
-    expect_equal(res$index, seq_len(ncol(t0)))
+    expect_identical(res$sample, rep("sample", ncol(t0)))
+    expect_identical(res$index, seq_len(ncol(t0)))
     expect_contains(res$layers, "new")
 })

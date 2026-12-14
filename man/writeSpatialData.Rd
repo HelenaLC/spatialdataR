@@ -8,12 +8,12 @@
 writeTable(x, i = NULL)
 }
 \arguments{
-\item{x}{For \code{readImage/Label/Point/Shape/Table},
-path to a \code{SpatialData} element.
-For \code{readSpatialData},
-path to a \code{SpatialData}-.zarr store.}
+\item{x}{\code{SpatialData} object.}
 
-\item{i}{table element}
+\item{i}{index or name of table element.}
+}
+\value{
+The `SpatialData` object passed in `x` (invisibly)
 }
 \description{
 Writing `SpatialData` components
@@ -29,12 +29,18 @@ dir.create(td)
 file.copy(zs, td, recursive=TRUE)
 zs <- file.path(td, basename(zs))
 
-# read store & write (first) table back to disk
+# read store
 sd <- readSpatialData(zs)
+
+# update and write table back to disk
+(tbl <- table(sd, 1))
+tbl[["index"]] <- seq_len(ncol(tbl))
+table(sd,1) <- tbl
 writeTable(sd, i=1)
 
 # re-read to check the round trip
 (sd <- readSpatialData(zs))
+(tbl <- table(sd, 1))
 
 # clean up
 unlink(td, recursive=TRUE)

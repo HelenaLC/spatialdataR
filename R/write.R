@@ -3,12 +3,8 @@
 #'
 #' @aliases writeTable
 #'
-#' @param x
-#'   For \code{readImage/Label/Point/Shape/Table},
-#'   path to a \code{SpatialData} element.
-#'   For \code{readSpatialData},
-#'   path to a \code{SpatialData}-.zarr store.
-#' @param i table element
+#' @param x \code{SpatialData} object.
+#' @param i index or name of table element.
 #'
 #' @returns The `SpatialData` object passed in `x` (invisibly)
 #'
@@ -23,12 +19,18 @@
 #' file.copy(zs, td, recursive=TRUE)
 #' zs <- file.path(td, basename(zs))
 #' 
-#' # read store & write (first) table back to disk
+#' # read store
 #' sd <- readSpatialData(zs)
+#' 
+#' # update and write table back to disk
+#' (tbl <- table(sd, 1))
+#' tbl[["index"]] <- seq_len(ncol(tbl))
+#' table(sd,1) <- tbl
 #' writeTable(sd, i=1)
 #' 
 #' # re-read to check the round trip
 #' (sd <- readSpatialData(zs))
+#' (tbl <- table(sd, 1))
 #' 
 #' # clean up
 #' unlink(td, recursive=TRUE)
@@ -57,12 +59,12 @@ writeTable <- function(x, i = NULL) {
     # the source is left untouched if writing fails
     pa <- path(sce)
     tmp <- tempfile(fileext = ".zarr")
-    on.exit(unlink(tmp, recursive=TRUE)
+    on.exit(unlink(tmp, recursive=TRUE))
     xm <- if ("X" %in% assayNames(sce)) "X"
     anndataR::write_zarr(sce, path=tmp, mode="w",
                          x_mapping=xm, zarr_format=3)
     if (length(md)) 
-        Rarr::write_zarr_attributes(tmp, md, overwrite=FALSE)
+        Rarr::write_zarr_attributes(tmp, md, overwrite=TRUE)
     # write to table location
     unlink(pa, recursive=TRUE)
     if (!file.rename(tmp, pa))
