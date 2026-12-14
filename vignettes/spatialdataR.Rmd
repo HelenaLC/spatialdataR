@@ -212,6 +212,59 @@ colnames(d) <- seq_along(l)
 show(d)
 ```
 
+## Writing Elements
+
+Changes made to a `SpatialData` object in R exist in memory only. For `table`
+elements, `writeTable()` persists such changes by replacing the table stored on
+disk with its current in-memory version, leaving all other elements untouched.
+
+**Note:** Writing to `SpatialData` stores is currently experimental and only
+supported for the Zarr v3 format. Moreover, `writeTable()` can only update
+existing `table` elements; writing new `table` elements, or any `image`,
+`label`, `point` or `shape` elements, is not yet supported.
+
+We first copy the store to a temporary location to make updates later:
+
+```{r write-copy}
+# copy store to temporary location
+dir.create(td <- tempfile())
+invisible(file.copy(zs, td, recursive=TRUE))
+zsn <- file.path(td, basename(zs))
+
+# read store
+sdn <- readSpatialData(zsn)
+```
+
+We now update the `table` by adding a new cell-level annotation, `group`, and 
+assign it back into the object. At this point, the changes are only present 
+in memory; the store is still unchanged:
+
+```{r write-update}
+# modify table
+sce <- table(sdn, 1)
+sce$group <- rep(c("A", "B"), length.out=ncol(sce))
+
+# assign back into the object
+table(sdn, 1) <- sce
+```
+
+`writeTable()` then writes the update to the store, and reading the store 
+afresh shows that the changes were persisted:
+
+```{r write-table}
+# write table to disk
+writeTable(sdn, i=1)
+
+# re-read store to verify
+sdn <- readSpatialData(zsn)
+(sce <- table(sdn, 1))
+table(sce$group)
+```
+
+```{r write-cleanup, include=FALSE}
+unlink(td, recursive=TRUE)
+```
+
 # Annotations
 
 For single-cell and spatial omics datasets, functional annotations are commonly

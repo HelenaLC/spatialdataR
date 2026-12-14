@@ -20,6 +20,9 @@ reference:
     contents:
       - -starts_with("read")
       - -blobs
+  - title: "Write SpatialData"
+    contents:
+      - starts_with("write")
   - title: "Example datasets"
     contents:
       - blobs
