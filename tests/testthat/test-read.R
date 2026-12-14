@@ -35,6 +35,30 @@ test_that("readSpatialData()", {
     }
 })
 
+test_that("all cells get distributed in colData and int_colData", {
+    # https://github.com/HelenaLC/spatialdataR/issues/295
+    p <- withr::local_tempfile()
+    dir.create(p)
+    file.copy(x, p, recursive=TRUE)
+    p <- file.path(p, "blobs.zarr")
+    # Manually remove all keys from anndata obj attrs
+    Rarr::write_zarr_attributes(
+        file.path(p, "tables", "table"),
+        list(
+            region_key = NULL,
+            instance_key = NULL
+        )
+    )
+    # Reconsolidate because consolidated metadata will be used if present
+    Rarr::zarr_consolidate_metadata(p)
+    sd <- readSpatialData(p)
+    sce <- table(sd, i=1)
+    icd <- int_colData(sce)
+    cd <- colData(sce)
+    expect_named(cd, c("instance_id", "region"))
+    expect_named(icd, c("reducedDims", "altExps", "colPairs"))
+})
+
 test_that("read from S3", {
     skip_if_not(httpfs_available)
     pa <- "https://s3.embl.de/spatialdata-demo/BC_10x_xenium_sdata.zarr"

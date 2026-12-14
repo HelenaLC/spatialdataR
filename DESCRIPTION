@@ -49,12 +49,12 @@ Imports:
     SparseArray,
     ZarrArray
 Suggests:
+    basilisk,
     BiocStyle,
     EBImage,
     knitr,
     Rgraphviz,
     testthat (>= 3.0.0),
-    basilisk,
     withr
 biocViews: 
     DataImport, 

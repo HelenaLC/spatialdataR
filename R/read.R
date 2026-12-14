@@ -123,9 +123,9 @@ readTable <- function(x) {
     md <- unlist(md)
     cd <- colData(sce)
     icd <- int_colData(sce)
-    . <- match(md, names(cd), nomatch=0)
-    int_colData(sce) <- cbind(icd, cd[.])
-    colData(sce) <- cd[-.]
+    is_key <- names(cd) %in% md
+    int_colData(sce) <- cbind(icd, cd[is_key])
+    colData(sce) <- cd[!is_key]
     return(sce)
 }
 
