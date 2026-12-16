@@ -266,6 +266,9 @@ setMethod("[", c("SpatialDataFrame", "ANY", "ANY"), \(x, i, j, ...) {
             stop("negative row-subsetting not supported")
         if (is.numeric(i) && anyDuplicated(i) > 0) 
             warning("duplicated row-subsetting not supported")
+        # If we can use filter() directly on a test, it's much more efficient.
+        # Once we are here with TRUE, FALSE, though, the only solution is to
+        # convert to indices.
         if (is.logical(i)) i <- which(i)
         if (is.character(j)) j <- match(j, names(x))
         if (missing(j) || isTRUE(j)) j <- seq_len(ncol(x))
