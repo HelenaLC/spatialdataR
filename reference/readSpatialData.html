@@ -100,8 +100,9 @@ or <code>SingleCellExperiment</code>.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> class: SpatialData</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - images(2): blobs_image blobs_multiscale_image</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - labels(2): blobs_labels blobs_multiscale_labels</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - points(1):</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - points(2):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - blobs_points (200)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - blobs_points3d (200)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - shapes(3):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - blobs_circles (5,circle)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - blobs_multipolygons (2,polygon)</span>
@@ -109,8 +110,8 @@ or <code>SingleCellExperiment</code>.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - tables(1):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - table (3,10) [blobs_labels]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> coordinate systems(5):</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> - global(8): blobs_image blobs_multiscale_image ... blobs_polygons</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   blobs_points</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> - global(9): blobs_image blobs_multiscale_image ... blobs_points</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   blobs_points3d</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - scale(1): blobs_labels</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - translation(1): blobs_labels</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> - affine(1): blobs_labels</span>
@@ -132,13 +133,13 @@ or <code>SingleCellExperiment</code>.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> count: 200 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> data(4): genes instance_id __null_dask_index__ geometry</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    genes instance_id __null_dask_index__      geometry</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 gene_b           9                   0  POINT (6 48)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 gene_b           7                   1 POINT (41 28)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 gene_b           3                   2 POINT (27 54)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 gene_a           9                   3  POINT (6 44)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 gene_b           4                   4  POINT (13 6)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 gene_b           5                   5 POINT (33 61)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    genes instance_id __null_dask_index__           geometry</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 gene_b           9                   0  POINT Z (6 48 12)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 gene_b           7                   1 POINT Z (41 28 82)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 gene_b           3                   2 POINT Z (27 54 54)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 gene_a           9                   3  POINT Z (6 44 12)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 gene_b           4                   4  POINT Z (13 6 26)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 gene_b           5                   5 POINT Z (33 61 66)</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="op">(</span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu">readShape</span><span class="op">(</span><span class="fu">fn</span><span class="op">(</span><span class="st">"shapes"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> class: SpatialDataShape </span>
@@ -154,7 +155,7 @@ or <code>SingleCellExperiment</code>.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBBBB;"># Use</span> <span style="color: #00BB00; font-weight: bold;">ddbs_collect()</span> <span style="color: #BBBBBB;">or</span> <span style="color: #00BB00; font-weight: bold;">st_as_sf()</span> <span style="color: #BBBBBB;">to materialize to sf</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBBBB;">#</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A query:  ?? x 1</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1018-aws:R 4.7.0/:memory:]</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1020-azure:R 4.7.0/:memory:]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   geometry                                                                      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;wk_wkb&gt;</span>                                                                      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> &lt;POLYGON ((42.52463 32.27672, 39.52212 24.63317, 36.38277 25.66096, 42.52463 …</span>

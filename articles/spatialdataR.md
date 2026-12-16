@@ -112,8 +112,9 @@ zs <- system.file(zs, package="spatialdataR")
     ## class: SpatialData
     ## - images(2): blobs_image blobs_multiscale_image
     ## - labels(2): blobs_labels blobs_multiscale_labels
-    ## - points(1):
+    ## - points(2):
     ##   - blobs_points (200)
+    ##   - blobs_points3d (200)
     ## - shapes(3):
     ##   - blobs_circles (5,circle)
     ##   - blobs_multipolygons (2,polygon)
@@ -121,8 +122,8 @@ zs <- system.file(zs, package="spatialdataR")
     ## - tables(1):
     ##   - table (3,10) [blobs_labels]
     ## coordinate systems(5):
-    ## - global(8): blobs_image blobs_multiscale_image ... blobs_polygons
-    ##   blobs_points
+    ## - global(9): blobs_image blobs_multiscale_image ... blobs_points
+    ##   blobs_points3d
     ## - scale(1): blobs_labels
     ## - translation(1): blobs_labels
     ## - affine(1): blobs_labels
@@ -593,7 +594,7 @@ cbind(
     ##        original combined
     ## images        2        4
     ## labels        2        4
-    ## points        1        2
+    ## points        2        4
     ## shapes        3        6
     ## tables        1        2
 
@@ -690,7 +691,7 @@ rbind(native=unlist(xy), scaled=unlist(yx))
 sessionInfo()
 ```
 
-    ## R Under development (unstable) (2026-12-13 r91077)
+    ## R Under development (unstable) (2026-12-15 r91103)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -717,7 +718,7 @@ sessionInfo()
     ##  [5] Seqinfo_1.5.0               IRanges_2.49.0             
     ##  [7] S4Vectors_0.53.1            BiocGenerics_0.61.1        
     ##  [9] generics_0.1.4              MatrixGenerics_1.27.0      
-    ## [11] matrixStats_1.5.0           spatialdataR_1.1.0         
+    ## [11] matrixStats_1.6.0           spatialdataR_1.1.0         
     ## [13] BiocStyle_2.43.0           
     ## 
     ## loaded via a namespace (and not attached):
@@ -727,10 +728,10 @@ sessionInfo()
     ## [10] sf_1.1-4            paws.storage_0.11.0 magrittr_2.0.5     
     ## [13] compiler_4.7.0      rlang_1.3.0         sass_0.5.0         
     ## [16] tools_4.7.0         yaml_2.3.12         knitr_1.52         
-    ## [19] S4Arrays_1.15.2     htmlwidgets_1.6.4   classInt_0.4-11    
-    ## [22] curl_8.3.0          reticulate_1.47.0   DelayedArray_0.41.0
+    ## [19] S4Arrays_1.15.5     htmlwidgets_1.6.4   classInt_0.4-11    
+    ## [22] curl_8.3.0          reticulate_1.48.0   DelayedArray_0.41.1
     ## [25] abind_1.4-8         KernSmooth_2.23-27  withr_3.0.3        
-    ## [28] purrr_1.2.2         desc_1.4.3          R.oo_1.27.1        
+    ## [28] purrr_1.3.0         desc_1.4.3          R.oo_1.27.1        
     ## [31] grid_4.7.0          e1071_1.7-17        cli_3.6.6          
     ## [34] rmarkdown_2.32      crayon_1.5.3        ragg_1.6.0         
     ## [37] otel_0.3.0          DBI_1.4.0           cachem_1.1.0       
@@ -739,9 +740,9 @@ sessionInfo()
     ## [46] bookdown_0.48       RBGL_1.91.0         Rgraphviz_2.59.0   
     ## [49] systemfonts_1.3.6   jquerylib_0.1.4     units_1.1-0        
     ## [52] glue_1.8.1          pkgdown_2.2.1       ZarrArray_1.3.1    
-    ## [55] Rarr_2.3.13         tibble_3.3.1        pillar_1.11.1      
+    ## [55] Rarr_2.3.17         tibble_3.3.1        pillar_1.11.1      
     ## [58] htmltools_0.5.9     graph_1.93.0        R6_2.6.1           
-    ## [61] dbplyr_2.6.0        httr2_1.3.0         wk_0.9.5           
+    ## [61] dbplyr_2.6.1        httr2_1.3.0         wk_0.9.5           
     ## [64] textshaping_1.1.0   evaluate_1.0.5      lattice_0.23-1     
     ## [67] R.methodsS3_1.8.2   png_0.1-9           duckspatial_1.4.0  
     ## [70] paws.common_0.9.0   bslib_0.12.0        class_7.3-24       

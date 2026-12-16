@@ -141,7 +141,7 @@ zs <- system.file(zs, package="spatialdataR")
 pa <- list.dirs(
   file.path(zs, "points"), 
   recursive=FALSE, full.names=TRUE)
-(x <- readPoint(pa))
+(x <- readPoint(pa[1]))
 #> class: SpatialDataPoint 
 #> count: 200 
 #> data(4): genes instance_id __null_dask_index__ geometry

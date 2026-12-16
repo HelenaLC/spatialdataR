@@ -198,7 +198,7 @@ of the spatialdata_attrs; used to match observations/features.</p></dd>
 <span class="r-in"><span><span class="va">pa</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.dirs</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">zs</span>, <span class="st">"points"</span><span class="op">)</span>, </span></span>
 <span class="r-in"><span>  recursive<span class="op">=</span><span class="cn">FALSE</span>, full.names<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">(</span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="readSpatialData.html">readPoint</a></span><span class="op">(</span><span class="va">pa</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">(</span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="readSpatialData.html">readPoint</a></span><span class="op">(</span><span class="va">pa</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> class: SpatialDataPoint </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> count: 200 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> data(4): genes instance_id __null_dask_index__ geometry</span>

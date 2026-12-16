@@ -60,8 +60,9 @@ zs <- system.file(zs, package="spatialdataR")
 #> class: SpatialData
 #> - images(2): blobs_image blobs_multiscale_image
 #> - labels(2): blobs_labels blobs_multiscale_labels
-#> - points(1):
+#> - points(2):
 #>   - blobs_points (200)
+#>   - blobs_points3d (200)
 #> - shapes(3):
 #>   - blobs_circles (5,circle)
 #>   - blobs_multipolygons (2,polygon)
@@ -69,8 +70,8 @@ zs <- system.file(zs, package="spatialdataR")
 #> - tables(1):
 #>   - table (3,10) [blobs_labels]
 #> coordinate systems(5):
-#> - global(8): blobs_image blobs_multiscale_image ... blobs_polygons
-#>   blobs_points
+#> - global(9): blobs_image blobs_multiscale_image ... blobs_points
+#>   blobs_points3d
 #> - scale(1): blobs_labels
 #> - translation(1): blobs_labels
 #> - affine(1): blobs_labels
@@ -92,13 +93,13 @@ channels(i)
 #> count: 200 
 #> data(4): genes instance_id __null_dask_index__ geometry
 as.data.frame(head(p))
-#>    genes instance_id __null_dask_index__      geometry
-#> 1 gene_b           9                   0  POINT (6 48)
-#> 2 gene_b           7                   1 POINT (41 28)
-#> 3 gene_b           3                   2 POINT (27 54)
-#> 4 gene_a           9                   3  POINT (6 44)
-#> 5 gene_b           4                   4  POINT (13 6)
-#> 6 gene_b           5                   5 POINT (33 61)
+#>    genes instance_id __null_dask_index__           geometry
+#> 1 gene_b           9                   0  POINT Z (6 48 12)
+#> 2 gene_b           7                   1 POINT Z (41 28 82)
+#> 3 gene_b           3                   2 POINT Z (27 54 54)
+#> 4 gene_a           9                   3  POINT Z (6 44 12)
+#> 5 gene_b           4                   4  POINT Z (13 6 26)
+#> 6 gene_b           5                   5 POINT Z (33 61 66)
 
 (s <- readShape(fn("shapes")))
 #> class: SpatialDataShape 
@@ -114,7 +115,7 @@ data(s)
 #> # Use ddbs_collect() or st_as_sf() to materialize to sf
 #> #
 #> # A query:  ?? x 1
-#> # Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1018-aws:R 4.7.0/:memory:]
+#> # Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1020-azure:R 4.7.0/:memory:]
 #>   geometry                                                                      
 #>   <wk_wkb>                                                                      
 #> 1 <POLYGON ((42.52463 32.27672, 39.52212 24.63317, 36.38277 25.66096, 42.52463 …

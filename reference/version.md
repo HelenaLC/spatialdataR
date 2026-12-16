@@ -54,18 +54,19 @@ version(shape(sd))
 
 # object-wide
 version(sd)
-#> # A tibble: 9 × 3
-#>   layer  element                 version
-#>   <chr>  <chr>                   <chr>  
-#> 1 images blobs_image             0.3    
-#> 2 images blobs_multiscale_image  0.3    
-#> 3 labels blobs_labels            0.3    
-#> 4 labels blobs_multiscale_labels 0.3    
-#> 5 points blobs_points            0.2    
-#> 6 shapes blobs_circles           0.3    
-#> 7 shapes blobs_multipolygons     0.3    
-#> 8 shapes blobs_polygons          0.3    
-#> 9 tables table                   0.2    
+#> # A tibble: 10 × 3
+#>    layer  element                 version
+#>    <chr>  <chr>                   <chr>  
+#>  1 images blobs_image             0.3    
+#>  2 images blobs_multiscale_image  0.3    
+#>  3 labels blobs_labels            0.3    
+#>  4 labels blobs_multiscale_labels 0.3    
+#>  5 points blobs_points            0.2    
+#>  6 points blobs_points3d          0.2    
+#>  7 shapes blobs_circles           0.3    
+#>  8 shapes blobs_multipolygons     0.3    
+#>  9 shapes blobs_polygons          0.3    
+#> 10 tables table                   0.2    
 version(sd, FALSE)$labels
 #> $blobs_labels
 #> [1] "0.3"
