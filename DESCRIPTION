@@ -36,6 +36,7 @@ Imports:
     duckdb,
     duckspatial,
     graph,
+    jsonlite,
     Matrix,
     methods,
     Rarr (>= 2.3.11),

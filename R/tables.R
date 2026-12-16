@@ -77,6 +77,14 @@ setMethod("meta", c("SingleCellExperiment"),
     "invalid 'i'; should be a character ",
     "string specifying an element in 'x'")
 
+# instances of shape element 'x' as seen by a table with instance
+# key 'ik': same as 'instances(x)', except that shapes without a
+# key of their own are matched on their column named 'ik', if any
+.shape_instances <- \(x, ik) {
+    k <- tryCatch(instance_key(x), error=\(e) NULL)
+    if (is.null(k) && ik %in% names(x)) x[[ik]] else instances(x)
+}
+
 # has ----
 
 #' @rdname table-utils
@@ -131,7 +139,7 @@ setMethod("getTable", c("SpatialData", "character"), \(x, i, j, assay=1, drop=TR
         i <- if (is(y, "SpatialDataLabel")) {
             instances(y)
         } else if (is(y, "SpatialDataShape")) {
-            if (ik %in% names(y)) pull(y, !!ik) else seq_along(y)
+            .shape_instances(y, ik)
         } else stop ("Only labels and shapes can have tables.")
         t <- t[, instances(t) %in% i]
     }
